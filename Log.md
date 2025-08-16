@@ -1,0 +1,1 @@
+* AzureにMalabarリソースグループを作成
