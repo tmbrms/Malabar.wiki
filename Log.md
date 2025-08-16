@@ -45,3 +45,7 @@
   * Numer of Virtual Network Links
     * 0 virtual network link(s)
 
+### VMを作成
+
+### Key Vaultを作成
+[MalavarKeyVault]
