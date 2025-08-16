@@ -46,6 +46,7 @@
     * 0 virtual network link(s)
 
 ### VMを作成
+[malabar1](malabar1_vm)を作成
 
 ### Key Vaultを作成
-[MalavarKeyVault]
+[MalavarKeyVault](malabar1_vm)を作成
