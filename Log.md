@@ -50,3 +50,5 @@
 
 ### Key Vaultを作成
 [MalavarKeyVault](malabar1_vm)を作成
+
+しかし、キーが権限の問題で登録出来ない
