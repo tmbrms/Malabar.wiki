@@ -24,7 +24,8 @@
    * Flex従量課金プランやFunctions Premiumではポータル上でコードデプロイできるが、無料アカウントには権限が無かった
 
 ## 2025/08/25
-### 黒坂無料アカウントにてVM作成 [参考サイト](https://qiita.com/erio_vallecu/items/e61284dde21c145fb54c)
+### 黒坂無料アカウントにてVM作成
+*[VM作成時に参考にしたサイト](https://qiita.com/erio_vallecu/items/e61284dde21c145fb54c)
 
 ## 2025/08/22
 ### 黒坂が丹原さん環境に参加
