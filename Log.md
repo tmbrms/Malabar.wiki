@@ -6,13 +6,13 @@
   * 関数作成
     * javaのバージョン：8, 11, 17, 21
     * 無料アカウントではポータルの操作に制限があり、VSCodeで関数を作成・デプロイ ([VSCodeを使った関数作成](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-develop-vs-code?tabs=node-v4%2Cpython-v2%2Cisolated-process%2Cquick-create&pivots=programming-language-java))
+    *ソースコードはビルドされてZIP形式でアカウントストレージ(BLOB)に格納されている
   * 関数実行
     * ポータル上での関数実行には、CORS設定の追加が必要 (「API」メニュー >「CORS」タブ で「許可されたオリジン」にhttps://portal.azure.comを追加)
 * 感想
-  * AWSのLambdaよりも操作がムズイし、Azure関数は完全サーバーレスではない
+  * AWSのLambdaよりも操作がムズイし、Azure関数はサーバ自体は起動・停止するので完全サーバーレスではない
 * 課題
   * CICD
-    * 使用したjavaのソースコードがどこで管理されているのか
     * Managed IDの適用
 
 ## 2025/08/27
