@@ -1,9 +1,21 @@
+## 2025/08/28
+### 関数アプリを作成できた 
+* 基本情報
+  * TBD
+* 躓いた点
+  * 関数作成
+    * 無料アカウントではポータルの操作に制限があり、VSCodeで関数を作成・デプロイ ([VSCodeを使った関数作成](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-develop-vs-code?tabs=node-v4%2Cpython-v2%2Cisolated-process%2Cquick-create&pivots=programming-language-java))
+  * 関数実行
+    * Azureポータル上での関数実行には、CORS設定の追加が必要 (「API」メニュー >「CORS」タブ で「許可されたオリジン」にhttps://portal.azure.comを追加)
+  * AWSのLambdaよりも操作がムズイし、Azure関数は完全サーバーレスではない
 
 ## 2025/08/27
-### 無料アカウントで関数アプリの作成に挑戦→空の関数は作成できたが、コードデプロイができない
-* ポータルの手動操作でコードデプロイできなかった　VScodeもしくはCLIでデプロイが必要
-* Flex従量課金プランやFunctions Premiumではポータル上でコードデプロイできるが、無料アカウントには権限が無かった
-* そもそも無料アカウントではクォータ引き上げができず、JapanEastでは従量課金プランのFunctionsを作成できなかった　Canadaリージョンでは作成できた
+### 無料アカウントで空のAzure関数は作成できたが、そこにコードデプロイができなかった
+* 無料アカウントを使ったポータル上での関数作成・デプロイにはいろいろ制限があった
+　　* 無料アカウントではポータル上で従量課金プラン以外の関数を選択できなかった
+      * 東日本リージョンでは従量課金プランの関数は作成できなかった (別リージョンでは作成できた)
+   * 手動操作でコードデプロイできなかった(VSCodeもしくはCLIでデプロイが必要？)
+   * Flex従量課金プランやFunctions Premiumではポータル上でコードデプロイできるが、無料アカウントには権限が無かった
 
 ## 2025/08/25
 ### 黒坂無料アカウントにてVM作成 [参考サイト](https://qiita.com/erio_vallecu/items/e61284dde21c145fb54c)
