@@ -2,7 +2,7 @@
 ### 関数アプリを作成
 * 躓いた点
   * 関数作成
-    * javaのバージョン：8, 11, 17, 21
+    * 対応可能なjavaのバージョン：8, 11, 17, 21
     * 無料アカウントではポータルの操作に制限があり、VSCodeで関数を作成・デプロイ ([VSCodeを使った関数作成](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-develop-vs-code?tabs=node-v4%2Cpython-v2%2Cisolated-process%2Cquick-create&pivots=programming-language-java))
     * コードはアカウントストレージ(BLOB)にビルド後の状態で格納される (ロールを付与しないとBLOBを閲覧できない)
   * 関数実行
