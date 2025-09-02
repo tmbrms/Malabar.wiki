@@ -26,3 +26,12 @@
 |項目名|状態|
 |-|-|
 |接続方法|プライベート エンドポイント|
+
+## IAM
+
+この設定をしないと、VMのShared Bastionでログインしようとしたときに参照出来ないようだ
+
+[Azure Bastion と Key Vault の連携手順(Qiita)](https://qiita.com/Isato-Hiyama/items/b34c90da6a30a9d9f6fb)
+
+* キーコンテナ閲覧者
+* キーコンテナシクレットユーザー
