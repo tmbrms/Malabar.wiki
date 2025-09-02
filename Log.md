@@ -1,5 +1,5 @@
 ## 2025/09/02
-* MalabarKeyVaultに権限追加
+* [MalabarKeyVault](MalabarKeyVault)に権限追加
 
 ## 2025/09/29
 ### プレミアムプランの関数アプリ作成ができず、CI/CD Piplineの検証ができない
