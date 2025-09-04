@@ -3,6 +3,9 @@
 [reactivo3](reactivo3_vm)を作成
 * Bastion接続に手こずった原因として、①ARM系のランタイムと相性が悪い？、②AlmaLinux 10 の SSH 初期設定による影響？
 
+### malabar1にパブリックIPを追加
+LBに結構お金がかかることが分かった。Basic SKUが廃止になるため。なのでIPをVMに直でつける。2個だし、まあいいかな。
+
 ## 2025/09/02
 * [MalabarKeyVault](MalabarKeyVault)に権限追加
 
