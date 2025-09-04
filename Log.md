@@ -1,3 +1,8 @@
+## 2025/09/04
+### VMを作成
+[reactivo3](reactivo3_vm)を作成
+* Bastion接続に手こずった原因として、①ARM系のランタイムと相性が悪い？、②AlmaLinux 10 の SSH 初期設定による影響？
+
 ## 2025/09/02
 * [MalabarKeyVault](MalabarKeyVault)に権限追加
 
