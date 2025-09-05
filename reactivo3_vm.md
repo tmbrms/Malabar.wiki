@@ -1,4 +1,4 @@
-# Malabar1 VM
+# Reactivo3 VM
 
 ## 価格
 * 1 X Standard D2as v6
