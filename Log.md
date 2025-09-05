@@ -1,3 +1,9 @@
+## 2025/09/05
+### Reactivo環境構築 
+* reactivo3で[Reactivo用の環境構築](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)
+1. パブリックIPの作成
+2. ネットワークセキュリティグループにSSHインバウンドルールを追加
+
 ## 2025/09/04
 ### VMを作成
 [reactivo3](reactivo3_vm)を作成
