@@ -137,6 +137,19 @@ make install  # ビルドしてインストール
 go-cve-dictionary fetch nvd  # NVD脆弱性データを取得
 go-cve-dictionary fetch jvn  # JVNデータも取得（日本語対応）
 ```
+* gost のインストールとデータ取得
+```
+sudo mkdir /var/log/gost  # gost用ログディレクトリ作成
+sudo chown yusuke /var/log/gost
+sudo chmod 700 /var/log/gost
+
+cd \$GOPATH/src/github.com/vulsio
+git clone https://github.com/vulsio/gost.git  # リポジトリをクローン
+cd gost
+make install  # ビルドしてインストール
+gost fetch redhat  # Red Hatの脆弱性デ
+```
+
 
 * Vuls本体のインストール
 ```
