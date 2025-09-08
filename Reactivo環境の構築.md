@@ -56,6 +56,39 @@
 | 優先度                | 100                                                                  |
 | ルールの名前                     | AllowAnySSHInbound                                                   |
 
-3. VMにSSH情報を格納
-3. 1. ユーザー作成
+3. VMにユーザー作成
+#### 前提条件
+* Azure Bastion による接続が可能
+* GitHub に SSH 公開鍵が登録済み（例: `https://github.com/<your-github-username>.keys`）
 
+3.1. ユーザーの作成
+```
+sudo adduser <username>  # ユーザーの作成
+sudo passwd <username>   # パスワード設定（任意）
+sudo usermod -aG wheel <username>  # sudo 権限を付与（必要に応じて）
+```
+
+3.2. 公開鍵の配置
+```
+sudo su - <username>  # 作成したユーザーに切り替え
+mkdir -p ~/.ssh       # SSH ディレクトリ作成
+chmod 700 ~/.ssh      # ディレクトリのパーミッション設定
+curl https://github.com/<your-github-username>.keys >> ~/.ssh/authorized_keys  # GitHub から公開鍵を取得して登録
+chmod 600 ~/.ssh/authorized_keys  # 公開鍵ファイルのパーミッション設定
+```
+3.3. SSH 接続を有効にする設定確認
+```
+sudo vi /etc/ssh/sshd_config  # SSH 設定ファイルを編集
+```
+
+* 以下の設定が有効であることを確認・必要に応じて修正
+```
+# PermitRootLogin no
+# PasswordAuthentication no
+# PubkeyAuthentication yes
+# AuthorizedKeysFile .ssh/authorized_keys
+```
+3.4. SSH 接続テスト（ローカル端末から）
+```
+ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘密鍵を使って接続
+```
