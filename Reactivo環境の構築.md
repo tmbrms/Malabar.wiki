@@ -180,6 +180,7 @@ scanMode    = ["fast"]
 cpeNames    = []
 EOF
 
-vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行 (相対パスでは動作しない)
+vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン前の準備 (相対パスでは動作しない)
+vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行
 
 ```
