@@ -61,14 +61,14 @@
 * Azure Bastion による接続が可能
 * GitHub に SSH 公開鍵が登録済み（例: `https://github.com/<your-github-username>.keys`）
 
-#### 3.1. ユーザーの作成
+#### 3.1. ユーザーの作成 by Bastion
 ```
 sudo adduser <username>  # ユーザーの作成
 sudo passwd <username>   # パスワード設定（任意）
 sudo usermod -aG wheel <username>  # sudo 権限を付与（必要に応じて）
 ```
 
-#### 3.2. 公開鍵の配置
+#### 3.2. 公開鍵の配置 by Bastion
 ```
 sudo su - <username>  # 作成したユーザーに切り替え
 mkdir -p ~/.ssh       # SSH ディレクトリ作成
@@ -77,7 +77,7 @@ curl https://github.com/<your-github-username>.keys >> ~/.ssh/authorized_keys  #
 chmod 600 ~/.ssh/authorized_keys  # 公開鍵ファイルのパーミッション設定
 ```
 
-#### 3.3. SSH 接続テスト（ローカル端末から）
+#### 3.3. SSH 接続テスト by ローカル端末
 
 ```
 ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘密鍵を使って接続
