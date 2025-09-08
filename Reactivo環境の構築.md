@@ -82,3 +82,73 @@ chmod 600 ~/.ssh/authorized_keys  # 公開鍵ファイルのパーミッショ�
 ```
 ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘密鍵を使って接続
 ```
+
+#### AlmaLinux 9.6 に Vuls をインストールする手順書
+
+この手順書では、Azure VM 上の AlmaLinux 9.6 に Vuls をインストールする方法をまとめています。ユーザー `<user>` が sudo 権限を持っている前提です。
+
+---
+
+#### 4. vulsのインストール (*参考サイト)
+
+* 事前準備
+```
+sudo dnf install -y epel-release  # EPELリポジトリの追加
+sudo dnf install -y sqlite git gcc make wget  # 必要な開発ツールとユーティリティのインストール
+```
+
+4.1. GOのインストール
+* Goのパッケージ入手
+
+```
+export GO_VERSION=1.25.1  # Goのバージョン指定
+cd /tmp  # 一時ディレクトリに移動
+wget https://dl.google.com/go/go${GO_VERSION}.linux-amd64.tar.gz  # Goのバイナリをダウンロード
+sudo tar -C /usr/local -xzf go${GO_VERSION}.linux-amd64.tar.gz  # Goを /usr/local に展開
+```
+
+* Goの環境変数の設定
+```
+sudo tee /etc/profile.d/goenv.sh <<EOF
+export GOROOT=/usr/local/go
+export GOPATH=\$HOME/go
+export PATH=\$PATH:\$GOROOT/bin:\$GOPATH/bin
+EOF
+
+source /etc/profile.d/goenv.sh  # 環境変数を読み込み
+```
+
+4.2. Vuls関連ツールのインストール
+* ログディレクトリの作成
+
+```
+sudo mkdir /var/log/vuls  # Vuls用ログディレクトリ作成
+sudo chown <user> /var/log/vuls  # 所有者を<user>に変更
+sudo chmod 700 /var/log/vuls  # アクセス権を制限
+```
+
+* go-cve-dictionary のインストールとデータ取得
+```
+mkdir -p \$GOPATH/src/github.com/vulsio
+cd \$GOPATH/src/github.com/vulsio
+git clone https://github.com/vulsio/go-cve-dictionary.git  # リポジトリをクローン
+cd go-cve-dictionary
+make install  # ビルドしてインストール
+go-cve-dictionary fetch nvd  # NVD脆弱性データを取得
+go-cve-dictionary fetch jvn  # JVNデータも取得（日本語対応）
+```
+
+* Vuls本体のインストール
+```
+mkdir -p \$GOPATH/src/github.com/future-architect
+cd \$GOPATH/src/github.com/future-architect
+git clone https://github.com/future-architect/vuls.git  # Vulsのリポジトリをクローン
+cd vuls
+make install  # ビルドしてインストール
+```
+
+4.3. 動作確認
+```
+vuls -v  # Vulsのバージョンを確認
+```
+
