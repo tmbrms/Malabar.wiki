@@ -1,6 +1,13 @@
+## 2025/09/08
+### Reactivo環境構築 (その2)
+reactivo3 [Reactivo 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)
+1. ユーザーの切り替え
+2. vuls インストール
+* ユーザーの切り替えはrootユーザーで個別のユーザーのパスワードを設定すれば、個別のユーザーでsudoできる
+
 ## 2025/09/05
 ### Reactivo環境構築 
-* reactivo3で[Reactivo用の環境構築](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)
+* reactivo3 [Reactivo 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)
 1. パブリックIPの作成
 2. ネットワークセキュリティグループにSSHインバウンドルールを追加
 * 手順には起こしていないがユーザーを作成して、SSH接続はできた
