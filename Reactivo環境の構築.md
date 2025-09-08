@@ -147,7 +147,7 @@ cd \$GOPATH/src/github.com/vulsio
 git clone https://github.com/vulsio/gost.git  # リポジトリをクローン
 cd gost
 make install  # ビルドしてインストール
-gost fetch redhat  # Red Hatの脆弱性デ
+gost fetch redhat  # Red Hatの脆弱性データ
 ```
 
 
@@ -161,7 +161,25 @@ make install  # ビルドしてインストール
 ```
 
 4.3. 動作確認
+* vulsのバージョン確認
 ```
-vuls -v  # Vulsのバージョンを確認
+vuls -v  
 ```
+* ローカルスキャン
+```
+mkdir -p ~/vuls
+cd ~/vuls
+tee config.toml <<EOF
+>
+[servers]
 
+[servers.localhost]
+host        = "localhost"
+port        = "local"
+scanMode    = ["fast"]
+cpeNames    = []
+EOF
+
+vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行 (相対パスでは動作しない)
+
+```
