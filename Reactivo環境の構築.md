@@ -56,7 +56,7 @@
 | 優先度                | 100                                                                  |
 | ルールの名前                     | AllowAnySSHInbound                                                   |
 
-### 3. VMにユーザー作成
+### 3. ユーザーの作成・SSH接続の設定
 #### 前提条件
 * Azure Bastion による接続が可能
 * GitHub に SSH 公開鍵が登録済み（例: `https://github.com/<your-github-username>.keys`）
