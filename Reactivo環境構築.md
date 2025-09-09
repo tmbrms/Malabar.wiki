@@ -83,7 +83,7 @@ chmod 600 ~/.ssh/authorized_keys  # 公開鍵ファイルのパーミッショ�
 ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘密鍵を使って接続
 ```
 
-#### 4. vuls インストール
+### 4. vuls インストール
 
 * 事前準備
 ```
@@ -91,7 +91,7 @@ sudo dnf install -y epel-release  # EPELリポジトリの追加
 sudo dnf install -y sqlite git gcc make wget  # 必要な開発ツールとユーティリティのインストール
 ```
 
-4.1. GO インストール
+#### 4.1. GO インストール
 * Goのパッケージ入手
 
 ```
@@ -111,7 +111,7 @@ EOF
 source /etc/profile.d/goenv.sh  # 環境変数を読み込み
 ```
 
-4.2. vuls関連ツールのインストール
+#### 4.2. vuls関連ツールのインストール
 * ログディレクトリの作成
 
 ```
@@ -153,7 +153,7 @@ cd vuls
 make install  # ビルドしてインストール
 ```
 
-4.3. vulsの動作確認
+#### 4.3. vulsの動作確認
 * バージョン確認
 ```
 vuls -v  
@@ -178,25 +178,25 @@ vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行
 
 ```
 
-5. Java インストール（Microsoft Build of OpenJDK 21）
+### 5. Java インストール（Microsoft Build of OpenJDK 21）
 * 事前準備 (既に実施済みであればスキップ)
 ```bash
 sudo dnf install -y wget tar
 ```
 
-5.1. JDKのダウンロード  
+#### 5.1. JDKのダウンロード  
 ```bash
 wget https://aka.ms/download-jdk/microsoft-jdk-21-linux-x64.tar.gz -O microsoft-jdk-21.tar.gz  # Microsoft JDK 21 をダウンロード
 ```
 
-5.2. 展開先ディレクトリの作成・展開
+#### 5.2. 展開先ディレクトリの作成・展開
 ```bash
 sudo mkdir -p /usr/lib/jvm  # JDK用のディレクトリを作成
 sudo tar -xvzf microsoft-jdk-21.tar.gz -C /usr/lib/jvm  # JDKを /usr/lib/jvm に展開
 ls /usr/lib/jvm  # 展開されたJDKのディレクトリ名を確認（例: jdk-21.0.8+9）
 ```
 
-5.3. 環境変数の設定  
+#### 5.3. 環境変数の設定  
 ```bash
 tee -a ~/.bash_profile <<EOF
 export JAVA_HOME=/usr/lib/jvm/jdk-21.0.8+9  # JAVA_HOME を設定 microsofr-jdk-21にすると展開先のフォルダパスに到達しなくなる
@@ -205,7 +205,7 @@ EOF
 source ~/.bash_profile  # .bash_profile を読み込んで環境変数の設定を反映
 ```
 
-5.4. Javaの動作確認  
+#### 5.4. Javaの動作確認  
 ```bash
 java -version  # Javaのバージョンを確認
 ```
@@ -218,18 +218,24 @@ OpenJDK Runtime Environment Microsoft-11933203 (build 21.0.8+9-LTS)
 OpenJDK 64-Bit Server VM Microsoft-11933203 (build 21.0.8+9-LTS, mixed mode, sharing)
 ```
 
-6. Jenkins インストール
-6.1. Jenkinsリポジトリの追加  
+### 6. Jenkins インストール
+* 参考サイト  
+[Jenkins on Azure VM](https://mseeeen.msen.jp/jenkins-on-centos7-on-microsoft-azure/)
+
+* 事前準備  
+Open JDK (11以降) がインストールされていること (Jenkinsは10以前のJDKではうまく動作しない)
+
+#### 6.1. Jenkinsリポジトリの追加  
 ```bash
 sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo  # Jenkinsリポジトリを追加
 ```
 
-6.2. GPGキーのインポート  
+#### 6.2. GPGキーのインポート  
 ```bash
 sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key  # JenkinsのGPGキーをインポート
 ```
 
-6.3. Jenkinsのインストール  
+#### 6.3. Jenkinsのインストール  
 ```bash
 sudo dnf install jenkins -y  # Jenkinsをインストール
 ```
@@ -240,13 +246,13 @@ sudo dnf install jenkins -y  # Jenkinsをインストール
 jenkins-2.516.2-1.1.noarch
 ```
 
-6.4. Jenkinsの起動準備
+#### 6.4. Jenkinsの起動準備
 ```bash
 sudo systemctl daemon-reload  # systemdの設定を再読み込み
 sudo systemctl enable jenkins  # Jenkinsの自動起動を有効化
 ```
 
-6.5. Jenkinsの起動  
+#### 6.5. Jenkinsの起動  
 ```bash
 sudo systemctl start jenkins  # Jenkinsサービスを起動
 sudo systemctl status jenkins  # Jenkinsサービスの状態を確認
@@ -260,18 +266,55 @@ Main PID: 7285 (java)
 Memory: 1.0G
 CPU: 12.095s
 ```
+#### 6.6. Jenkins 接続確認
+* パブリックIPに紐づくNSGに8080接続を許可するルールを追加
+* ブラウザの検索窓に、「http://<VMのIPアドレス>:8080/」を入力して接続確認
 
-6.7. Jenkinsの停止（任意）  
+#### 6.7. Jenkinsの初期設定
+* 管理者権限でパスワード入力して「Contiue」を押下 (以下のコマンドから出力されるパスワードをJenkinsにコピペ)
+```bash
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+
+* 「Custmize Jenkins画面」で、「Install suggested plugins」を押下
+
+* 「Create First Admin User画面」で、管理者アカウントの情報を入力して「Save and Finish」を押下
+| 項目名                     |情報                            |
+|---------------------------|--------------------------------------|
+| ユーザー名 | (略) |
+| パスワード | (略) |
+| フルネーム | (略) |
+| メールアドレス | (略) |
+
+* 「Jenkins is Ready画面」で、「Start using Jenkins」を押下 >> Jenkinsの「ホーム画面」へ
+
+#### 6.8. ShellScript型のジョブで起動確認
+* 「ホーム画面」の左側のツリーで「新規ジョブ作成ツリー」をクリック >> ジョブ作成画面へ
+* 「ジョブ作成(概要)画面」で、「ジョブ名」を入力して「フリースタイル・プロジェクトのビルド」を選択したのち、「OK」を押下
+* 「ジョブ作成(詳細)画面」で、「ビルドカテゴリ」で「シェルの実行」を選択して「シェルスクリプト欄」を記載　最後に「Save」を押下  
+```text
+echo $ JOB_NAME -これはテストです。
+```
+
+* 左側のツリーで「ビルド実行」を押下 >> ジョブが実行される
+* 左側のツリーで「ビルド履歴」から#n(#1など)を押下して、「コンソール出力」を押下 >> コンソールにジョブの動作結果が出力される  
+```text
+Started by user [<ユーザー名>](http://<VMのIPアドレス>:8080/user/＜ユーザー名＞)
+Running as SYSTEM
+Building in workspace /var/lib/jenkins/workspace/DummyShellJob
+[DummyShellJob] $ /bin/sh -xe /tmp/jenkins12324936436422416426.sh
++ echo DummyShellJob - これはテストです。
+DummyShellJob - これはテストです。
+Finished: SUCCESS
+```
+
+#### 6.9. Jenkinsの停止（任意）  
 ```bash
 sudo systemctl stop jenkins  # Jenkinsサービスを停止
 sudo systemctl status jenkins  # Jenkinsサービスの停止状態を確認
 ```
-
 出力例：
 ```text
 Active: inactive (dead)
 Status: "Jenkins stopped"
 ```
-
-
-
