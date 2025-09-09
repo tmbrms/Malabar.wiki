@@ -96,7 +96,6 @@ sudo dnf install -y sqlite git gcc make wget  # 必要な開発ツールとユ�
 
 ```
 export GO_VERSION=1.25.1  # Goのバージョン指定
-cd /tmp  # 一時ディレクトリに移動
 wget https://dl.google.com/go/go${GO_VERSION}.linux-amd64.tar.gz  # Goのバイナリをダウンロード
 sudo tar -C /usr/local -xzf go${GO_VERSION}.linux-amd64.tar.gz  # Goを /usr/local に展開
 ```
@@ -178,3 +177,45 @@ vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン前の準備
 vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行
 
 ```
+
+5. Java インストール手順（Microsoft Build of OpenJDK 21）
+* 事前準備 (既に実施済みであればスキップ)
+```bash
+sudo dnf install -y wget tar
+```
+
+5.1. JDKのダウンロード  
+```bash
+wget https://aka.ms/download-jdk/microsoft-jdk-21-linux-x64.tar.gz -O microsoft-jdk-21.tar.gz  # Microsoft JDK 21 をダウンロード
+```
+
+5.2. 展開先ディレクトリの作成・展開
+```bash
+sudo mkdir -p /usr/lib/jvm  # JDK用のディレクトリを作成
+sudo tar -xvzf microsoft-jdk-21.tar.gz -C /usr/lib/jvm  # JDKを /usr/lib/jvm に展開
+ls /usr/lib/jvm  # 展開されたJDKのディレクトリ名を確認（例: jdk-21.0.8+9）
+```
+
+5.3. 環境変数の設定  
+```bash
+tee -a ~/.bash_profile <<EOF
+export JAVA_HOME=/usr/lib/jvm/jdk-21.0.8+9  # JAVA_HOME を設定
+export PATH=\$JAVA_HOME/bin:\$PATH          # PATH に JAVA_HOME/bin を追加
+EOF
+source ~/.bash_profile  # .bash_profile を読み込んで環境変数の設定を反映
+```
+
+5.4. Javaの動作確認  
+```bash
+java -version  # Javaのバージョンを確認
+```
+
+出力例：
+
+```text
+openjdk version "21.0.8" 2025-07-15 LTS
+OpenJDK Runtime Environment Microsoft-11933203 (build 21.0.8+9-LTS)
+OpenJDK 64-Bit Server VM Microsoft-11933203 (build 21.0.8+9-LTS, mixed mode, sharing)
+```
+
+
