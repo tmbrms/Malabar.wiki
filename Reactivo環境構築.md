@@ -83,12 +83,6 @@ chmod 600 ~/.ssh/authorized_keys  # 公開鍵ファイルのパーミッショ�
 ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘密鍵を使って接続
 ```
 
-#### AlmaLinux 9.6 に Vuls をインストールする手順書
-
-この手順書では、Azure VM 上の AlmaLinux 9.6 に Vuls をインストールする方法をまとめています。ユーザー `<user>` が sudo 権限を持っている前提です。
-
----
-
 #### 4. vulsのインストール (*参考サイト)
 
 * 事前準備
@@ -118,7 +112,7 @@ EOF
 source /etc/profile.d/goenv.sh  # 環境変数を読み込み
 ```
 
-4.2. Vuls関連ツールのインストール
+4.2. vuls関連ツールのインストール
 * ログディレクトリの作成
 
 ```
@@ -151,7 +145,7 @@ gost fetch redhat  # Red Hatの脆弱性データ
 ```
 
 
-* Vuls本体のインストール
+* vuls本体のインストール
 ```
 mkdir -p \$GOPATH/src/github.com/future-architect
 cd \$GOPATH/src/github.com/future-architect
@@ -160,8 +154,8 @@ cd vuls
 make install  # ビルドしてインストール
 ```
 
-4.3. 動作確認
-* vulsのバージョン確認
+4.3. vulsの動作確認
+* バージョン確認
 ```
 vuls -v  
 ```
