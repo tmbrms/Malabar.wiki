@@ -1,4 +1,4 @@
-### 1. パブリックIPの作成
+### 1. パブリックIP 作成
 #### 基本情報
 | 項目名                     | 状態                                 |
 |---------------------------|--------------------------------------|
@@ -56,7 +56,7 @@
 | 優先度                | 100                                                                  |
 | ルールの名前                     | AllowAnySSHInbound                                                   |
 
-### 3. ユーザーの作成・SSH接続の設定
+### 3. ユーザー作成・SSH接続設定
 #### 前提条件
 * Azure Bastion による接続が可能
 * GitHub に SSH 公開鍵が登録済み（例: `https://github.com/<your-github-username>.keys`）
@@ -83,7 +83,7 @@ chmod 600 ~/.ssh/authorized_keys  # 公開鍵ファイルのパーミッショ�
 ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘密鍵を使って接続
 ```
 
-#### 4. vulsのインストール (*参考サイト)
+#### 4. vuls インストール
 
 * 事前準備
 ```
@@ -91,7 +91,7 @@ sudo dnf install -y epel-release  # EPELリポジトリの追加
 sudo dnf install -y sqlite git gcc make wget  # 必要な開発ツールとユーティリティのインストール
 ```
 
-4.1. GOのインストール
+4.1. GO インストール
 * Goのパッケージ入手
 
 ```
@@ -178,7 +178,7 @@ vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行
 
 ```
 
-5. Java インストール手順（Microsoft Build of OpenJDK 21）
+5. Java インストール（Microsoft Build of OpenJDK 21）
 * 事前準備 (既に実施済みであればスキップ)
 ```bash
 sudo dnf install -y wget tar
@@ -199,7 +199,7 @@ ls /usr/lib/jvm  # 展開されたJDKのディレクトリ名を確認（例: jd
 5.3. 環境変数の設定  
 ```bash
 tee -a ~/.bash_profile <<EOF
-export JAVA_HOME=/usr/lib/jvm/jdk-21.0.8+9  # JAVA_HOME を設定
+export JAVA_HOME=/usr/lib/jvm/jdk-21.0.8+9  # JAVA_HOME を設定 microsofr-jdk-21にすると展開先のフォルダパスに到達しなくなる
 export PATH=\$JAVA_HOME/bin:\$PATH          # PATH に JAVA_HOME/bin を追加
 EOF
 source ~/.bash_profile  # .bash_profile を読み込んで環境変数の設定を反映
@@ -217,5 +217,61 @@ openjdk version "21.0.8" 2025-07-15 LTS
 OpenJDK Runtime Environment Microsoft-11933203 (build 21.0.8+9-LTS)
 OpenJDK 64-Bit Server VM Microsoft-11933203 (build 21.0.8+9-LTS, mixed mode, sharing)
 ```
+
+6. Jenkins インストール
+6.1. Jenkinsリポジトリの追加  
+```bash
+sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo  # Jenkinsリポジトリを追加
+```
+
+6.2. GPGキーのインポート  
+```bash
+sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key  # JenkinsのGPGキーをインポート
+```
+
+6.3. Jenkinsのインストール  
+```bash
+sudo dnf install jenkins -y  # Jenkinsをインストール
+```
+
+インストールされるバージョン例：
+
+```text
+jenkins-2.516.2-1.1.noarch
+```
+
+6.4. Jenkinsの起動準備
+```bash
+sudo systemctl daemon-reload  # systemdの設定を再読み込み
+sudo systemctl enable jenkins  # Jenkinsの自動起動を有効化
+```
+
+6.5. Jenkinsの起動  
+```bash
+sudo systemctl start jenkins  # Jenkinsサービスを起動
+sudo systemctl status jenkins  # Jenkinsサービスの状態を確認
+```
+
+出力例：
+
+```text
+Active: active (running)
+Main PID: 7285 (java)
+Memory: 1.0G
+CPU: 12.095s
+```
+
+6.7. Jenkinsの停止（任意）  
+```bash
+sudo systemctl stop jenkins  # Jenkinsサービスを停止
+sudo systemctl status jenkins  # Jenkinsサービスの停止状態を確認
+```
+
+出力例：
+```text
+Active: inactive (dead)
+Status: "Jenkins stopped"
+```
+
 
 
