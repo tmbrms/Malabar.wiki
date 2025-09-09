@@ -308,7 +308,12 @@ DummyShellJob - これはテストです。
 Finished: SUCCESS
 ```
 
-#### 6.9. Jenkinsの停止（任意）  
+#### 6.9. その他
+* ログ確認
+```bash
+sudo grep jenkins /var/log/messages
+```
+* Jenkinsの停止（任意） 
 ```bash
 sudo systemctl stop jenkins  # Jenkinsサービスを停止
 sudo systemctl status jenkins  # Jenkinsサービスの停止状態を確認
