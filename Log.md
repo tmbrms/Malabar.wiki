@@ -1,6 +1,6 @@
 ## 2025/09/09
 ### Reactivo環境構築 (その3)  
-5.　JDK インストール  
+5. JDK インストール  
 6. Jenkins インストール  
 * 手順詳細は、[Reactivo 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)に記載
 * セキュリティ面の運用は追加検討が必要？ (HTTPS接続が必要か、認証方法は？)
