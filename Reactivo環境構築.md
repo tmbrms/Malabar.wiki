@@ -84,6 +84,11 @@ ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘�
 ```
 
 ### 4. vuls インストール
+* 参考サイト  
+[vuls インストール by Go](https://vuls.io/docs/en/install-manually.html)  
+
+* GoよりもAnsibleを使った方が簡素かも?  
+[vuls インストール by Ansible](https://qiita.com/mamono210/items/c2cbf56c9cccdbcff1dc)  
 
 * 事前準備
 ```
@@ -92,7 +97,7 @@ sudo dnf install -y sqlite git gcc make wget  # 必要な開発ツールとユ�
 ```
 
 #### 4.1. GO インストール
-* Goのパッケージ入手
+* Goのパッケージ入手 
 
 ```
 export GO_VERSION=1.25.1  # Goのバージョン指定
@@ -179,6 +184,9 @@ vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行
 ```
 
 ### 5. Java インストール（Microsoft Build of OpenJDK 21）
+* 参考サイト  
+  [Open JDKインストール](https://learn.microsoft.com/ja-jp/java/openjdk/install)  
+
 * 事前準備 (既に実施済みであればスキップ)
 ```bash
 sudo dnf install -y wget tar
@@ -279,12 +287,14 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 * 「Custmize Jenkins画面」で、「Install suggested plugins」を押下
 
 * 「Create First Admin User画面」で、管理者アカウントの情報を入力して「Save and Finish」を押下
-| 項目名                     |情報                            |
-|---------------------------|--------------------------------------|
-| ユーザー名 | (略) |
-| パスワード | (略) |
-| フルネーム | (略) |
-| メールアドレス | (略) |
+
+| 項目名         | 情報   |
+|----------------|--------|
+| ユーザー名     | (略)   |
+| パスワード     | (略)   |
+| フルネーム     | (略)   |
+| メールアドレス | (略)   |
+
 
 * 「Jenkins is Ready画面」で、「Start using Jenkins」を押下 >> Jenkinsの「ホーム画面」へ
 
