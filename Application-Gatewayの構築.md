@@ -1,6 +1,6 @@
 1. 自己証明書（秘密鍵付き）※ PowerShellを使用
 * 参考サイト  
-[自己署名書作成サイト](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate#optional-export-your-public-certificate-with-its-private-key)
+[自己署名公開証明書を作成してアプリケーションを認証する](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate#optional-export-your-public-certificate-with-its-private-key)
 
 1.1. 証明書名の定義  
 ```powershell
