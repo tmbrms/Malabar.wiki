@@ -4,7 +4,7 @@
 
 #### 1.1. 証明書名の定義  
 ```powershell
-$certname = "server_cert"  # 証明書名を定義するが、# 仮開発環境ではニセモノ感が出る名前にする。 例 Dev_Server_ToBeDeleted
+$certname = "server_cert"  # 証明書名を定義するが、仮開発環境ではニセモノ感が出る名前にする。 例 Dev_Server_ToBeDeleted
 ```
 
 #### 1.2. 自己証明書の作成  
@@ -36,31 +36,32 @@ Export-PfxCertificate -Cert $cert -FilePath "出力先のフォルダ\$certname.
 サイズ: 約2.6KB
 ```
 
+### 2 Application Gateway 作成
+#### 2.1. パブリックIPの作成
+* Application Gatewayを作成する際に、パブリックIPを作成する必要がある
+* パブリックIPのリソース情報は基本的にはReactivoの[パブリックIPアドレス](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89)と同じ
+* リソース情報の中で異なる点だけ記載する
 
-#### 基本情報
+##### 基本情報
+| 項目名                     | 状態                                 |
+|---------------------------|--------------------------------------|
+| リソース名 | pip-operation-japaneast-app-gw |
+| リソース グループ | ApplicationGateway |
+| IP アドレス | 135.149.30.237 |
 
-| 項目名                             | 状態                                                   |
-|-----------------------------------|--------------------------------------------------------|
-|      リソース グループ       | ApplicationGateway                                              |
-|        場所      | Japan East                                             |
-| 場所 (移動)                       | Japan East                                             |
-| サブスクリプション (移動)        | 従量課金                                               |
-| サブスクリプション ID            | 5c0de4be-d858-4303-803c-5e610ee7fac1                  |
-| SKU                               | Standard                                               |
-| レベル                             | Regional                                               |
-| IP アドレス                        | 135.149.30.237                                         |
-| DNS 名                            | -                                                      |
-| 関連付け先                         | app-gw                                                 |
-| 仮想マシン                         | -                                                      |
-| ドメイン名ラベルのスコープ        | -                                                      |
-| ルーティングの優先順位            | Microsoft ネットワーク                                 |
+##### パブリック IP アドレス
+| 項目名                     | 状態                                 |
+|---------------------------|--------------------------------------|
+| リソースの GUID           | 2bc5c459-c3de-4f19-9219-bd6fc17ca494 |
+| 関連付け先                 | app-gw                     |
+| 仮想マシン                 | -                            |
 
+##### DDoS 保護  
+[パブリックIPアドレス](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89)と同一
 
+#### 2.2. Application Gateway本体
 
-
-### 2. Application Gatewayの作成
-
-#### 基本情報
+##### 基本情報
 
 | 項目名                             | 状態                                                   |
 |-----------------------------------|--------------------------------------------------------|
@@ -86,8 +87,11 @@ Export-PfxCertificate -Cert $cert -FilePath "出力先のフォルダ\$certname.
 
 
 
-### 3. クライアント証明書を使った相互認証
-2.1. CA証明書 作成
+### 3. クライアント証明書を使った相互認証 ※ PowerShellを使用
+* 参考サイト  
+[クライアント証明書認証を行う (自己署名証明書、失効手順)](https://qiita.com/Isato-Hiyama/items/d2ca61a243cafbf9b84f)
+
+3.1. CA証明書 作成
 ```powershell
 $cert = New-SelfSignedCertificate -Type Custom -KeySpec Signature `
 -Subject "CAName"   # 仮開発環境ではニセモノ感が出る名前にする。例 Dev_CA_ToBeDeleted
@@ -100,7 +104,7 @@ $cert = New-SelfSignedCertificate -Type Custom -KeySpec Signature `
 -KeyUsage CertSign
 ```
 
-2.2. クライアント証明書 作成
+3.2. クライアント証明書 作成
 ```powershell
 New-SelfSignedCertificate 
 -Type Custom -KeySpec Signature `
