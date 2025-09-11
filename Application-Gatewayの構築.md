@@ -75,16 +75,52 @@ Export-PfxCertificate -Cert $cert -FilePath "出力先のフォルダ\$certname.
 | レベル                             | Standard V2                                            |
 | 可用性ゾーン                       | 1,2,3                                               |
 
-#### 
-バックエンド プール
+##### リスナー
+
+##### バックエンド プール
+
+##### ルーティングルール
+
+2.3. jenkins側の設定変更
+* jenkinsの設定ファイルを編集モードで開く
+```bash
+sudo systemctl edit jenkins
+```
+
+* 設定ファイルの先頭部分を【編集前】の状態から【編集後】の状態に編集して、編集モードから離れる
+【編集前】
+```bash
+### Editing /etc/systemd/system/jenkins.service.d/override.conf
+### Anything between here and the comment below will become the new contents of the file
+
+
+### Lines below this comment will be discarded
+
+### /usr/lib/systemd/system/jenkins.service
+…
+```
+
+【編集後】
+```bash
+### Editing /etc/systemd/system/jenkins.service.d/override.conf
+### Anything between here and the comment below will become the new contents of the file
+
+[Service]
+Environment="JENKINS_PREFIX=/jenkins"
+
+### Lines below this comment will be discarded
+
+### /usr/lib/systemd/system/jenkins.service
+…
+```
+*設定ファイルに「var/lib/jenkins/config.yaml」のようなものもがあるが、こちらを編集しても特にjenkinsに何も影響を与えなかった
 
 
 
-
-
-
-
-
+2.4. 動作検証
+* ブラウザの検索窓に「https:<GWのIPアドレス>/jenkins/」を入力して検索
+* Reactivoにルーティングされてjenkinsのログイン画面が表示される  
+ログイン画面が表示されたとき、ブラウザの検索窓では「https://<GWのIPアドレス>/jenkins/login?from=%2Fjenkins%2F」が表示される
 
 
 ### 3. クライアント証明書を使った相互認証 ※ PowerShellを使用
