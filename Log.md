@@ -1,3 +1,12 @@
+## 2025/09/11
+### Application Gateway環境構築 (その2) 
+1. Application Gatewayの本体設定
+2. クライアント証明書の作成
+* 手順詳細は、[Application Gateway 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Application-Gateway%E3%81%AE%E6%A7%8B%E7%AF%89)
+* 相互認証に課題あり (ログインできるユーザーとログインできないユーザーがある)  
+クライアント証明書の作成ミスか？
+
+
 ## 2025/09/10
 ### Application Gateway環境構築 (その1) 
 1. サーバー証明書の作成 
