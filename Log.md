@@ -1,4 +1,4 @@
-## 2025/09/11
+## 2025/09/12
 ### openapi-generator導入
 * 概念がまだ理解できていないがとりあえずサンプルを作る方針
 * [公式のガイド](https://github.com/OpenAPITools/openapi-generator)を参考にセットアップ中
