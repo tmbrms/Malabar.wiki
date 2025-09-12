@@ -1,4 +1,9 @@
 ## 2025/09/11
+### openapi-generator導入
+* 概念がまだ理解できていないがとりあえずサンプルを作る方針
+* [公式のガイド](https://github.com/OpenAPITools/openapi-generator)を参考にセットアップ中
+
+## 2025/09/11
 ### Application Gateway環境構築 (その2) 
 1. Application Gatewayの本体設定
 2. クライアント証明書の作成
