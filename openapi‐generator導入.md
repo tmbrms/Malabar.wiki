@@ -36,3 +36,9 @@ openapi-generator-cli version-manager list
 ```
 useを選択すると、指定したバージョンをダウンロードしてアクティブにできる
 
+
+```bash
+git clone https://github.com/openapitools/openapi-generator
+cd openapi-generator
+./mvnw clean package
+```
