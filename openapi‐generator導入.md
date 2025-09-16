@@ -1,12 +1,11 @@
 ＜ローカルPoC時のメモ＞
 
 事前準備
-Maven
-　Apache Maven 3.9.11 
+* Maven  
+Apache Maven 3.9.11 
 ※MavenはPOMファイルを使ってJavaプロジェクトを管理するツール ([Mavenについて](https://zenn.dev/caunus/books/apache-maven-introduction/viewer/what-is-maven))
 
-Node.js(npm)
-　
+* Node.js(npm)  
 [インストール手順](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)
 
 openapi-generator-cliインストール
@@ -15,7 +14,7 @@ npm install @openapitools/openapi-generator-cli -g #npmを使ってOpenAPIイン
 openapi-generator-cli version #バージョン確認 (初回ダウンロード時は7.14.0)
 ```
 
-以下でバージョンの切り替えもをできる (先頭にnpxをつけないと動かない時もある)
+以下でバージョンの切り替えもできる (先頭にnpxをつけないと動かない時もある)
 
 ```bash
 openapi-generator-cli version-manager list
