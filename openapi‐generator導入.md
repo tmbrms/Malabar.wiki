@@ -2,7 +2,7 @@
 【Maven環境】
 ### 1. openapi-generator-cliインストール ( 7.14.0 )
 * 参考サイト  
-(公式ガイド)[https://github.com/OpenAPITools/openapi-generator]
+[公式ガイド](https://github.com/OpenAPITools/openapi-generator)
 
 #### 事前準備
 * Maven  
@@ -117,14 +117,14 @@ Pet name: Pet1
 【Gradle環境】
 #### 事前準備
 * gradle 9.0.0  
-(Windows 11でのインストール)[https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa]  
+[Windows 11でのインストール](https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa)
 * Spring Boot   
 
-### 1. openapi-generator-cliインストール  
-#### 1.1.  openapi-generator-cliをインストールする
+### 2. openapi-generator-cliインストール  
+#### 2.1.  openapi-generator-cliをインストールする
 *【Maven編】1.1.を実施
 
-#### 1.2. APIクラス作成の準備
+#### 2.2. APIクラス作成の準備
 * プロジェクト作成
 ```shell
 mkdir openapi-java-sample
@@ -145,7 +145,7 @@ gradle init
 * (参考サイト)[https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45]
 
 * API定義ファイルの作成
-　ルート/specs/petstore-v3.0.yamlを作成する (ファイルの中身は、(データ)[https://learn.openapis.org/examples/v3.0/petstore.html]のyamlと同様)
+　ルート/specs/petstore-v3.0.yamlを作成する (ファイルの中身は、[データ](https://learn.openapis.org/examples/v3.0/petstore.html)のyamlと同様)
 
 * ビルドファイルを編集
 　ルート/app/build.gradle.ktsを以下のように編集
@@ -210,8 +210,7 @@ openApiGenerate {
 ```
 
 
-
-https://qiita.com/Kohei_2424/items/dd45ffad84cc2ada1376
+* [参考サイト](https://qiita.com/Kohei_2424/items/dd45ffad84cc2ada1376)
 
 1.3. APIコードの生成
 * ビルド (実行前に1.2.で触ったファイルを保存しないとビルドに失敗する)
