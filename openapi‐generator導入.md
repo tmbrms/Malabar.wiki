@@ -120,7 +120,11 @@ Pet name: Pet1
 [Windows 11でのインストール](https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa)
 * Spring Boot   
 
-### 2. openapi-generator-cliインストール  
+### 2. openapi-generator-cli によるAPIクライアントの作成
+* 参考サイト  
+[Gradleを使ってAPIクライアントを生成](https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator-gradle-plugin)
+
+
 #### 2.1.  openapi-generator-cliをインストールする
 *【Maven編】1.1.を実施
 
