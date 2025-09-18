@@ -1,3 +1,9 @@
+## 2025/09/18
+### openapi-generator導入 (その2)
+* MavenでAPIクライアントの作成は完了した 
+* 仮開発機でGradleを使うことを想定して、APIクライアントを作成 (動作確認は未完了)
+* 手順詳細は、[Openapi Generator導入](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5)
+
 ## 2025/09/12
 ### openapi-generator導入
 * 概念がまだ理解できていないがとりあえずサンプルを作る方針
