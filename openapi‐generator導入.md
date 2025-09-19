@@ -7,7 +7,7 @@
 #### 事前準備
 * Maven  
 Apache Maven 3.9.11 
-※MavenはPOMファイルを使ってJavaプロジェクトを管理するツール ([Mavenについて](https://zenn.dev/caunus/books/apache-maven-introduction/viewer/what-is-maven))
+※MavenはPOMファイルを使ってJavaプロジェクトを管理するツール [インストール手順](https://zenn.dev/caunus/books/apache-maven-introduction/viewer/what-is-maven)
 
 * Node.js(npm)  v22.18.0 (10.9.3)
 [インストール手順](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)
@@ -149,7 +149,7 @@ gradle init
 * [参考サイト](https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45)
 
 * API定義ファイルの作成
-　ルート/specs/petstore-v3.0.yamlを作成する (ファイルの中身は、[データ](https://learn.openapis.org/examples/v3.0/petstore.html)のyamlと同様)
+　ルート/specs/petstore-v0.0.yamlを作成する (ファイルの中身は、[データ](https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml)
 
 * ビルドファイルを編集
 　ルート/app/build.gradle.ktsを以下のように編集
@@ -203,7 +203,7 @@ tasks.named<Test>("test") {
 
 openApiGenerate {
     generatorName.set("java")
-    inputSpec.set("$rootDir/specs/petstore-v3.0.yaml")
+    inputSpec.set("$rootDir/specs/petstore-v0.0.yaml")
     outputDir.set("$buildDir/generated")
     apiPackage.set("org.openapi.example.api")
     invokerPackage.set("org.openapi.example.invoker")
