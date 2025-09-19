@@ -117,8 +117,8 @@ Pet name: Pet1
 【Gradle環境】
 #### 事前準備
 * gradle 9.0.0  
-[Windows 11でのインストール](https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa)
-* Spring Boot   
+[Windows 11でのインストール](https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa)  
+* ~~Spring Boot~~
 
 ### 2. openapi-generator-cli によるAPIクライアントの作成
 * 参考サイト  
@@ -146,7 +146,7 @@ gradle init
 | アプリケーション構成          | Single application project  |
 | ビルドスクリプトDSL           | Kotlin                      |
 | テストフレームワーク          | JUnit Jupiter（デフォルト） |
-* (参考サイト)[https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45]
+* [参考サイト](https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45)
 
 * API定義ファイルの作成
 　ルート/specs/petstore-v3.0.yamlを作成する (ファイルの中身は、[データ](https://learn.openapis.org/examples/v3.0/petstore.html)のyamlと同様)
@@ -216,7 +216,7 @@ openApiGenerate {
 
 * [参考サイト](https://qiita.com/Kohei_2424/items/dd45ffad84cc2ada1376)
 
-1.3. APIコードの生成
+2.3. APIコードの生成
 * ビルド (実行前に1.2.で触ったファイルを保存しないとビルドに失敗する)
 ```shell
 ./gradlew openApiGenerate
@@ -235,6 +235,70 @@ Configuration cache entry reused.
 ./gradlew clean
 ```
 
-1.4. 動作確認
+2.4. 動作確認
+* build.gradle.ktsに以下を追記する。
+```kts
+sourceSets {
+    main {
+        java {
+            srcDir("$buildDir/generated/src/main/java")
+        }
+    }
+}
+```
+```kts
+dependencies {
+    // OpenAPI Generatorが使用するライブラリ ← 追加する 
+    implementation("com.google.code.gson:gson:2.10.1")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    implementation("com.squareup.okio:okio:3.9.0")
+    implementation("io.gsonfire:gson-fire:1.8.5")
+
+    // javax.annotation のサポート ← 追加する 
+    implementation("javax.annotation:javax.annotation-api:1.3.2")
+    implementation ("com.google.code.findbugs:jsr305:3.0.2")
+
+    // その他の既存の依存関係
+    implementation(libs.guava)
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+```
+* "ルート\app\src\main\java\org\example\App.java"を実行
+* App.javaのソースコード
+
+```java
+package org.example;
+
+import org.openapi.example.api.PetApi;
+import org.openapi.example.model.Pet;
+import org.openapi.example.invoker.ApiClient;
+
+public class App {
+    public static void main(String[] args) {
+        ApiClient client = new ApiClient();
+        client.setBasePath("https://petstore3.swagger.io/api/v3");
+
+        PetApi api = new PetApi(client);
+
+        try {
+            Pet pet = api.getPetById(1L);
+            System.out.println("Pet name: " + pet.getName());
+        } catch (Exception e) {
+            System.err.println("API呼び出しに失敗しました: " + e.getMessage());
+        }
+    }
+}
+```
+
+* 実行結果
+```text
+Pet name: Toqui
+```
+
+
+
+
 
 
