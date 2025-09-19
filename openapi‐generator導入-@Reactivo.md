@@ -1,3 +1,34 @@
+### 1. Node.js 
+#### 1.1. インストール
+* 参考サイト  
+[手順①](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)  
+[手順②](https://mseeeen.msen.jp/install-nodejs-16-in-almalinux-8/)
+
+### 2. Openapi Generator CLI 
+#### 2.1. インストール
+* 参考サイト  
+[公式](https://openapi-generator.tech/docs/installation/)
+
+### 3. Gradle
+#### 3.1. インストール
+* 参考サイト  
+[手順](https://ja.unixlinux.online/zh/1007017157.html)
+
+### 4. APIクライアント作成
+
+### 5. Fetcher作成
+
+Flex関数で作る
+	言語はpython
+　　　　JDK-21で作る
+
+### 6. Que作成
+キューにぶっこむときはどうする？
+		レスポンスボディ全体？
+		インターフェイスリクエストの番号で突っ込む？
+
+
+
 ＜ローカルPoC時のメモ＞  
 【Maven環境】
 ### 1. openapi-generator-cliインストール ( 7.14.0 )
