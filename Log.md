@@ -1,3 +1,7 @@
+## 2025/09/19
+### openapi-generator導入 (その3)
+* GradleでAPIクライアントでも動作確認はできた (Mainクラスからの呼び出し) 
+
 ## 2025/09/18
 ### openapi-generator導入 (その2)
 * MavenでAPIクライアントの作成は完了した 
