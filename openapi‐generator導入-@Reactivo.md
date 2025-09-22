@@ -98,7 +98,7 @@ sudo unzip -d /opt/gradle gradle-9.1.0-bin.zip  # ZIPファイルを /opt/gradle
 * 環境変数
 ```bash
 sudo vi /etc/profile.d/gradle.sh  # 環境変数設定ファイルを作成・編集
-```  
+```
 
 設定内容（ファイル内に以下を記述）：
 ```bash
@@ -144,10 +144,53 @@ mkdir openapi-generator/one-api-kotlin
 cd openapi-generator/one-api-kotlin
 gradle init # プロジェクト作成
 ```
+* gradle init オプション
+
+| 項目名                         | 選択した値                     |
+|------------------------------|------------------------------|
+| ビルドタイプ                  | Application                 |
+| 実装言語                      | Java                        |
+| ターゲットJavaバージョン      | 21                          |
+| プロジェクト名                | openapi-java-sample（デフォルト） |
+| アプリケーション構成          | Single application project  |
+| ビルドスクリプトDSL           | Kotlin                      |
+| テストフレームワーク          | JUnit Jupiter（デフォルト） |
+* [参考サイト](https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45)
+
+
 * specs/petstore-v0.0.yamlを作成する (ファイルの中身は、[データ](https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml))
 
 * "app/build.gradle.ktl"を修正 ( ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
+
+<!---
 * "src/main/java/org/openapi/example/App.java"を修正  ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
+ -->
+
+#### 4.2. APIクライアントの作成
+* [<ローカル検証時の> 3.3.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#33-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)記載のコマンド(ビルドまで)を順に実施
+
+* 8080ポートは予約済みなので、以下のようにポートを指定するとうまく起動する
+```bash
+./gradlew bootRun --args='--server.port=8081' # 8081を指定した
+```
+
+```bash
+> Task :app:bootRun
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.5)
+```
+
+#### 4.3. 
+
+
+
+
 
 
 ### 5. Fetcher作成
@@ -485,12 +528,10 @@ Pet name: Toqui
 
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
-    application
     id ("org.openapi.generator") version "7.14.0"
-    id("org.springframework.boot") version "3.5.5"　//追加
-    id("io.spring.dependency-management") version "1.1.4"　//追加
+    id("org.springframework.boot") version "3.5.5"
+    id("io.spring.dependency-management") version "1.1.4"
     id ("base") 
-
 }
 
 repositories {
@@ -532,11 +573,6 @@ java {
     }
 }
 
-// springの時は不要
-// application {
-//     mainClass.set("org.example.App") 
-// }
-
 tasks.named<Test>("test") {
     useJUnitPlatform()
 }
@@ -560,7 +596,7 @@ sourceSets {
     }
 }
 ```
-
+<!---
 * "src/main/java/org/openapi/example/Application.java"を作成する
 ```java
 package org.openapi.example;
@@ -575,6 +611,8 @@ public class Application {
     }
 }
 ```
+-->
+
 
 #### 3.3. 動作確認
 * コード生成
