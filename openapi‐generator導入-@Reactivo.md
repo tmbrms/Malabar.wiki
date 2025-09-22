@@ -54,9 +54,6 @@ v22.19.0
 * 参考サイト  
 [公式](https://openapi-generator.tech/docs/installation/)
 
-
-### 2. OpenAPI Generator CLI インストール手順（npm使用）
-
 #### 2.1. OpenAPI Generator CLI のインストール  
 ```bash
 sudo npm install -g @openapitools/openapi-generator-cli  # OpenAPI Generator CLI をインストール
@@ -84,9 +81,60 @@ Downloaded 7.14.0
 ```
 
 ### 3. Gradle
-#### 3.1. インストール
+#### 3.1. Gradle インストール （dnfコマンドで実行できなかったため、ZIPアーカイブ使用）
 * 参考サイト  
 [手順](https://ja.unixlinux.online/zh/1007017157.html)
+
+* ダウンロード
+```bash
+wget https://services.gradle.org/distributions/gradle-9.1.0-bin.zip  # Gradle 9.1.0 のZIPファイルをダウンロード
+```
+
+* 展開 ※ unzipコマンドが見つからない場合は、` sudo dnf install unzip`でインストールする
+```bash
+sudo unzip -d /opt/gradle gradle-9.1.0-bin.zip  # ZIPファイルを /opt/gradle に展開
+```
+
+* 環境変数
+```bash
+sudo vi /etc/profile.d/gradle.sh  # 環境変数設定ファイルを作成・編集
+```  
+
+設定内容（ファイル内に以下を記述）：
+```bash
+export GRADLE_HOME=/opt/gradle/gradle-9.1.0  # Gradleのインストールパスを指定
+export PATH=${GRADLE_HOME}/bin:${PATH}       # PATHにGradleのbinディレクトリを追加
+```
+
+* 環境変数の反映 ※ `sudo source` は使用できないため、通常ユーザーで `source` を実行
+```bash
+sudo chmod +x /etc/profile.d/gradle.sh  # スクリプトに実行権限を付与
+source /etc/profile.d/gradle.sh  # 環境変数を反映
+```  
+
+* 動作確認(バージョン確認)
+```bash
+gradle -v  # Gradleのバージョンを確認
+```
+
+出力例：
+
+```text
+Welcome to Gradle 9.1.0!
+
+Here are the highlights of this release:
+ - Full Java 25 support
+ - Native task graph visualization
+ - Enhanced console output
+
+Gradle 9.1.0
+Build time:    2025-09-18 13:05:56 UTC
+Kotlin:        2.2.0
+Groovy:        4.0.28
+Ant:           Apache Ant(TM) version 1.10.15
+Launcher JVM:  21.0.8 (Microsoft 21.0.8+9-LTS)
+OS:            Linux 5.14.0-570.44.1.el9_6.x86_64 amd64
+```
 
 ### 4. APIクライアント作成
 
