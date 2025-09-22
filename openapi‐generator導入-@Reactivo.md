@@ -52,6 +52,35 @@ v22.19.0
 * 参考サイト  
 [公式](https://openapi-generator.tech/docs/installation/)
 
+
+### 2. OpenAPI Generator CLI インストール手順（npm使用）
+
+#### 2.1. OpenAPI Generator CLI のインストール  
+```bash
+sudo npm install -g @openapitools/openapi-generator-cli  # OpenAPI Generator CLI をインストール
+```
+
+インストール後の出力例：
+
+```text
+added 173 packages in 3s
+47 packages are looking for funding
+```
+
+#### 2.2. 動作確認 (バージョン取得)
+* sudo の次に、npxを記載しないとコマンドが動作しない
+```bash
+sudo npx @openapitools/openapi-generator-cli version  # OpenAPI Generator CLI のバージョン確認
+```
+
+出力例：
+
+```text
+Download 7.14.0 ...
+Downloaded 7.14.0 
+7.14.0 #2回目以降のバージョン確認はこの行のみ出力される
+```
+
 ### 3. Gradle
 #### 3.1. インストール
 * 参考サイト  
