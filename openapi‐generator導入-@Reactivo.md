@@ -138,14 +138,15 @@ OS:            Linux 5.14.0-570.44.1.el9_6.x86_64 amd64
 
 ### 4. APIクライアント作成
 #### 4.1. 作成準備 
-* 作業ディレクトリに移動
+* 作業ディレクトリでプロジェクト作成 (コードは<ローカル開発時の> 3.2. を参照)
 ```bash 
 mkdir openapi-generator/one-api-kotlin
 cd openapi-generator/one-api-kotlin
+gradle init # プロジェクト作成
 ```
 
-* "app/build.gradle.ktl"を修正 (コードは<ローカル開発時の> 3.3.を参照)
-* "src/main/java/org/openapi/example/App.java"を修正 (コードは<ローカル開発時の> 3.3.を参照)
+* "app/build.gradle.ktl"を修正 (コードは<ローカル開発時の> 3.2.を参照)
+* "src/main/java/org/openapi/example/App.java"を修正 (コードは<ローカル開発時の> 3.2.を参照)
 #### 
 
 
