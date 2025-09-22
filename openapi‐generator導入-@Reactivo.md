@@ -27,7 +27,7 @@ Flex関数で作る
 		レスポンスボディ全体？
 		インターフェイスリクエストの番号で突っ込む？
 
-
+#### [multiAPI構成案](https://zenn.dev/yamatonokuni/articles/f7801d8dcbebad)
 
 ＜ローカルPoC時のメモ＞  
 【Maven環境】
