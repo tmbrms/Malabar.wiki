@@ -2,7 +2,7 @@
 
 ### 1. Node.js 
 #### 1.1. インストール（AlmaLinux 9）
-* 参考サイト  
+* 参考サイト (ここでは手順①で実施)
 [手順①](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)  
 [手順②](https://mseeeen.msen.jp/install-nodejs-16-in-almalinux-8/)
 
@@ -461,13 +461,12 @@ public class App {
 Pet name: Toqui
 ```
 
-### 3.openapi-generator-cli によるAPIクライアントの作成
+### 3. openapi-generator-cli によるAPIクライアントの作成
 #### 事前準備
 * gradle 9.0.0  
 [Windows 11でのインストール](https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa)  
 
-### 3. openapi-generator-cli によるAPIクライアントの作成
-* 参考サイト  
+#### 参考サイト  
 [Gradleを使ってAPIクライアントを生成](https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator-gradle-plugin)
 
 #### 3.1.  openapi-generator-cliをインストール＆Gradle初期化
