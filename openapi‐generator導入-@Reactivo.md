@@ -2,7 +2,7 @@
 
 ### 1. Node.js 
 #### 1.1. インストール（AlmaLinux 9）
-* 参考サイト (ここでは手順①で実施)
+* 参考サイト (ここでは手順①で実施)  
 [手順①](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)  
 [手順②](https://mseeeen.msen.jp/install-nodejs-16-in-almalinux-8/)
 
