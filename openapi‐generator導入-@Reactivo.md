@@ -1,8 +1,51 @@
 ### 1. Node.js 
-#### 1.1. インストール
+#### 1.1. インストール（AlmaLinux 9）
 * 参考サイト  
 [手順①](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)  
 [手順②](https://mseeeen.msen.jp/install-nodejs-16-in-almalinux-8/)
+
+* デフォルトのNode.jsとnpmのパッケージを確認 (一応確認した)
+
+```bash
+sudo dnf list nodejs npm  # Node.jsとnpmの利用可能なパッケージを確認
+```
+
+* 利用可能なモジュールストリームの確認  
+```bash
+sudo dnf module list nodejs  # 利用可能なNode.jsモジュールストリームを確認
+```
+
+* 最新モジュールの有効化（ここでは22）
+
+```bash
+sudo dnf module -y enable nodejs:22  # Node.js 22 モジュールを有効化
+```
+
+* Node.jsとnpmのインストール  
+
+```bash
+sudo dnf install nodejs npm -y  # Node.jsとnpmをインストール
+```
+
+インストールされる主なパッケージ：
+- nodejs-22.19.0
+- npm-10.9.3
+- nodejs-libs
+- nodejs-docs
+- nodejs-full-i18n
+
+* インストール確認  
+```bash
+node -v  # Node.jsのバージョンを確認
+npm -v   # npmのバージョンを確認
+```
+
+出力例：
+```text
+v22.19.0
+10.9.3
+```
+
 
 ### 2. Openapi Generator CLI 
 #### 2.1. インストール
