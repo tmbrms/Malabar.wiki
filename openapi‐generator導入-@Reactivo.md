@@ -138,16 +138,16 @@ OS:            Linux 5.14.0-570.44.1.el9_6.x86_64 amd64
 
 ### 4. APIクライアント作成
 #### 4.1. 作成準備 
-* 作業ディレクトリでプロジェクト作成 (コードは<ローカル開発時の> 3.2. を参照)
+* 作業ディレクトリでプロジェクト作成 ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
 ```bash 
 mkdir openapi-generator/one-api-kotlin
 cd openapi-generator/one-api-kotlin
 gradle init # プロジェクト作成
 ```
+* ルート/specs/petstore-v0.0.yamlを作成する (ファイルの中身は、[データ](https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml))
 
-* "app/build.gradle.ktl"を修正 (コードは<ローカル開発時の> 3.2.を参照)
-* "src/main/java/org/openapi/example/App.java"を修正 (コードは<ローカル開発時の> 3.2.を参照)
-#### 
+* "app/build.gradle.ktl"を修正 ( ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
+* "src/main/java/org/openapi/example/App.java"を修正  ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
 
 
 ### 5. Fetcher作成
@@ -313,7 +313,7 @@ gradle init
 * [参考サイト](https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45)
 
 * API定義ファイルの作成
-　ルート/specs/petstore-v0.0.yamlを作成する (ファイルの中身は、[データ](https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml)
+　ルート/specs/petstore-v0.0.yamlを作成する (ファイルの中身は、[データ](https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml))
 
 * ビルドファイルを編集
 　ルート/app/build.gradle.ktsを以下のように編集
