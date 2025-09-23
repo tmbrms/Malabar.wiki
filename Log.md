@@ -3,7 +3,7 @@
 * GradleでAPIクライアントでも動作確認はできた (Mainクラスからの呼び出し) 
 * springを使ってswaggar モックを作成できた
 * これまでローカル環境で作成してきたので、来週からはReactivoにのせてLambdaからリクエストする
-* 手順詳細は、[Openapi Generator導入](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5)
+* 手順詳細は、[Openapi Generator導入](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator-setup-in-Reactivo)
 
 ## 2025/09/18
 ### openapi-generator導入 (その2)
@@ -19,7 +19,7 @@
 ### Application Gateway環境構築 (その2) 
 1. Application Gatewayの本体設定
 2. クライアント証明書の作成
-* 手順詳細は、[Application Gateway 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Application-Gateway%E3%81%AE%E6%A7%8B%E7%AF%89)
+* 手順詳細は、[Application Gateway 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Application-Gateway)
 * 相互認証に課題あり (ログインできるユーザーとログインできないユーザーがある)  
 クライアント証明書の作成ミスか？
 
@@ -34,7 +34,7 @@
 ### Reactivo環境構築 (その3)  
 5. JDK インストール  
 6. Jenkins インストール  
-* 手順詳細は、[Reactivo 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Reactivo%E7%92%B0%E5%A2%83%E3%81%AE%E6%A7%8B%E7%AF%89)に記載
+* 手順詳細は、[Reactivo 環境構築手順](https://github.com/tmbrms/Malabar/wiki/Reactivo-System-Setup)に記載
 * セキュリティ面の運用は追加検討が必要？ (HTTPS接続が必要か、認証方法は？)
 
 ## 2025/09/08
