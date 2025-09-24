@@ -661,7 +661,7 @@ public class PetApiController implements PetApi {
         return Optional.ofNullable(request);
     }
     
-    // 追加された処理ロジック (aaddPet) 
+    // 追加された処理ロジック (addPet) 
     @Override
     public ResponseEntity<Pet> addPet(@RequestBody Pet pet) {
         // 仮の処理
