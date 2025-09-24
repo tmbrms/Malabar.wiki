@@ -646,7 +646,7 @@ import jakarta.annotation.Generated;
 
 @Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-09-24T13:03:30.964932400+09:00[Asia/Tokyo]", comments = "Generator version: 7.14.0")
 @RestController
-@RequestMapping("${openapi.openAPIPetstore.base-path:/apimock}")
+@RequestMapping("${openapi.openAPIPetstore.base-path:/v1}")
 public class PetApiController implements PetApi {
 
     private final NativeWebRequest request;
