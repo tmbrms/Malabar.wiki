@@ -613,6 +613,67 @@ public class Application {
 ```
 -->
 
+* Controller 修正(ルート\spring_simple\app\build\generated\src\main\java\org\openapi\example\api\PetApiController.java)
+```
+package org.openapi.example.api;
+
+import org.openapi.example.model.Pet;
+
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.lang.Nullable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController; \\ 追加 (import org.springframework.stereotype.Controller;は削除)
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.context.request.NativeWebRequest;
+
+import jakarta.validation.constraints.*;
+import jakarta.validation.Valid;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import jakarta.annotation.Generated;
+
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-09-24T13:03:30.964932400+09:00[Asia/Tokyo]", comments = "Generator version: 7.14.0")
+@RestController
+@RequestMapping("${openapi.openAPIPetstore.base-path:/apimock}")
+public class PetApiController implements PetApi {
+
+    private final NativeWebRequest request;
+
+    @Autowired
+    public PetApiController(NativeWebRequest request) {
+        this.request = request;
+    }
+
+    @Override
+    public Optional<NativeWebRequest> getRequest() {
+        return Optional.ofNullable(request);
+    }
+    
+    // 追加された処理ロジック (aaddPet) 
+    @Override
+    public ResponseEntity<Pet> addPet(@RequestBody Pet pet) {
+        // 仮の処理
+        pet.setId(100L);
+
+        return ResponseEntity
+            .ok()
+            .contentType(MediaType.APPLICATION_JSON)
+            .body(pet);
+    }
+}
+```
 
 #### 3.3. 動作確認
 * コード生成
