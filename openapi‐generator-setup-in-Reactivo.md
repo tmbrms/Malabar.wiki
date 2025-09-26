@@ -517,6 +517,7 @@ components:
         timestamp:
           type: string
           format: date-time
+}
 ```
 
 
@@ -544,6 +545,27 @@ components:
  =========|_|==============|___/=/_/_/_/
 
  :: Spring Boot ::                (v3.5.5)
+```
+* swagger uiで[POST]`/v1/pet`を実行 (Request bodyは以下の通り)
+```json
+{
+  "id": 1,
+  "category": {
+    "id": 0,
+    "name": "dog"
+  },
+  "name": "dogtest",
+  "photoUrls": [
+    "string"
+  ],
+  "tags": [
+    {
+      "id": 0,
+      "name": "string"
+    }
+  ],
+  "status": "available"
+}
 ```
 
 #### 4.3. 
