@@ -596,60 +596,49 @@ sourceSets {
     }
 }
 ```
-<!---
-* "src/main/java/org/openapi/example/Application.java"を作成する
-```java
-package org.openapi.example;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+* Controller 修正(ルート\app\build\generated\src\main\java\org\openapi\example\api\PetApiController.java)
 
-@SpringBootApplication
-public class Application {
-    public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
-    }
-}
-```
--->
-
-* Controller 修正(ルート\spring_simple\app\build\generated\src\main\java\org\openapi\example\api\PetApiController.java)
 ```
 package org.openapi.example.api;
 
+import org.openapi.example.model.ErrorResponse;
 import org.openapi.example.model.Pet;
-
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.lang.Nullable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController; \\ 追加 (import org.springframework.stereotype.Controller;は削除)
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.context.request.NativeWebRequest;
 
-import jakarta.validation.constraints.*;
 import jakarta.validation.Valid;
-
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import jakarta.annotation.Generated;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+// ロガー
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 @Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-09-24T13:03:30.964932400+09:00[Asia/Tokyo]", comments = "Generator version: 7.14.0")
 @RestController
-@RequestMapping("${openapi.openAPIPetstore.base-path:/v1}")
+@RequestMapping(
+    value = "${openapi.openAPIPetstore.base-path:/v1}"
+)
+
 public class PetApiController implements PetApi {
 
     private final NativeWebRequest request;
+    private static final Logger logger = LoggerFactory.getLogger(PetApiController.class);
 
     @Autowired
     public PetApiController(NativeWebRequest request) {
@@ -660,19 +649,25 @@ public class PetApiController implements PetApi {
     public Optional<NativeWebRequest> getRequest() {
         return Optional.ofNullable(request);
     }
-    
-    // 追加された処理ロジック (addPet) 
-    @Override
-    public ResponseEntity<Pet> addPet(@RequestBody Pet pet) {
-        // 仮の処理
-        pet.setId(100L);
 
-        return ResponseEntity
-            .ok()
-            .contentType(MediaType.APPLICATION_JSON)
-            .body(pet);
+    // 返却ロジックの追加
+    @Override
+    public ResponseEntity<Pet> addPet(@RequestBody @Valid Pet pet) {
+        try{           
+            // 正常系返却
+            return ResponseEntity
+                .ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(pet);
+        }catch(Exception e){
+            // 例外発生時
+            logger.error("例外発生", e);
+            return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(pet);
+        }
     }
-}
 ```
 
 #### 3.3. 動作確認
@@ -683,7 +678,7 @@ public class PetApiController implements PetApi {
 
 * ビルド
 ```shell
-./gradlew build -x test
+./gradlew build
 ```
 
 * run
