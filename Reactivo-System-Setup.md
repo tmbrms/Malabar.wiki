@@ -82,7 +82,7 @@ chmod 600 ~/.ssh/authorized_keys  # 公開鍵ファイルのパーミッショ�
 ```
 ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘密鍵を使って接続
 ```
-
+## インストールの際は可能な限りバイナリ経由ではなく「sudo dnf ～」を使用すること(保守性)
 ### 4. vuls インストール
 * 参考サイト  
 [vuls インストール by Go](https://vuls.io/docs/en/install-manually.html)  
