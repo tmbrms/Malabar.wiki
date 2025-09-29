@@ -84,11 +84,11 @@ ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘�
 ```
 ## インストールの際は可能な限りバイナリ経由ではなく「sudo dnf ～」を使用すること(保守性)
 ### 4. vuls インストール
-* 参考サイト  
+* 参考サイト (非推奨)
 [vuls インストール by Go](https://vuls.io/docs/en/install-manually.html)  
 
-* GoよりもAnsibleを使った方が簡素かも?  
-[vuls インストール by Ansible](https://qiita.com/mamono210/items/c2cbf56c9cccdbcff1dc)  
+~~* GoよりもAnsibleを使った方が簡素かも?~~  
+~~[vuls インストール by Ansible](https://qiita.com/mamono210/items/c2cbf56c9cccdbcff1dc)~~
 
 *これが一番よさそう？(下の手順はGoが必要でめんどくさい)
 [vulsインストール ](https://milestone-of-se.nesuke.com/sv-advanced/sv-security/vuls-install-scan/)
@@ -99,6 +99,7 @@ sudo dnf install -y epel-release  # EPELリポジトリの追加
 sudo dnf install -y sqlite git gcc make wget  # 必要な開発ツールとユーティリティのインストール
 ```
 
+### パッケージ経由ではなく、dnfを使いましょう[参考](https://reintech.io/blog/installing-configuring-go-environment-fedora-38)
 #### 4.1. GO インストール
 * Goのパッケージ入手 
 
