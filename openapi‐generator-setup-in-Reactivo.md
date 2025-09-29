@@ -136,9 +136,10 @@ Launcher JVM:  21.0.8 (Microsoft 21.0.8+9-LTS)
 OS:            Linux 5.14.0-570.44.1.el9_6.x86_64 amd64
 ```
 
-### 4. APIクライアント作成
+### 4. APIサーバー作成
 #### 4.1. 作成準備 
-* 作業ディレクトリでプロジェクト作成 ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
+* 作業ディレクトリでプロジェクト作成 ([<ローカル検証時の> 3.2.を参照)
+
 ```bash 
 mkdir openapi-generator/one-api-kotlin
 cd openapi-generator/one-api-kotlin
@@ -158,8 +159,309 @@ gradle init # プロジェクト作成
 * [参考サイト](https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45)
 
 
-* specs/petstore-v0.0.yamlを作成する  
-スキーマに合わないデータが入力されると400エラーが返却される
+* specs/petstore-v0.0.yamlを作成する ([<ローカル検証時の> 3.2.を参照)
+
+
+* "app/build.gradle.ktl"を修正 ([<ローカル検証時の> 3.2.を参照)
+
+#### 4.2. APIクライアントの作成
+* [<ローカル検証時の> 3.3.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#33-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)記載のコマンド(ビルドまで)を順に実施
+
+* 8080ポートは予約済みなので、以下のようにポートを指定するとうまく起動する
+```bash
+./gradlew bootRun --args='--server.port=8081' # 8081を指定した
+```
+
+```bash
+> Task :app:bootRun
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.5)
+```
+* swagger uiで[POST]`/v1/pet`を実行 (Request bodyは以下の通り)
+```json
+{
+  "id": 1,
+  "category": {
+    "id": 0,
+    "name": "dog"
+  },
+  "name": "dogtest",
+  "photoUrls": [
+    "string"
+  ],
+  "tags": [
+    {
+      "id": 0,
+      "name": "string"
+    }
+  ],
+  "status": "available"
+}
+```
+
+### 5. Fetcher作成
+* 前提  
+ * vscodeを使用する (Azure Portalからコードデプロイができなかったため)
+ * vscodeの拡張機能「[Azure　Functions](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurefunctions)」をインストールしておくこと 
+ * python 3.11で作成
+ * [参考サイト](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-develop-vs-code?tabs=node-v4%2Cpython-v2%2Cisolated-process%2Cquick-create&pivots=programming-language-python)
+
+5.1. ローカルVSCode上にプロジェクトを作成
+* コマンドパレットで「Azure Functions: Create New Project...」を実行して以下を入力 → テンプレートプロジェクトが生成される
+
+| 項目名                         | 選択した値                     |
+|------------------------------|------------------------------|
+| フォルダパス                | func_fetcher_pet_test                 |
+| 実装言語                      | Python                        |
+| テンプレート                      | HTTP trigger                   |
+| ハンドラーメソッド名                      | http_trigger                   |
+| 認証レベル                      | FUNCTION                   |
+
+* 依存関係の設定 (設定しないと関数の実行に失敗する)
+```txt
+azure-functions==1.16.0
+requests
+```
+
+5.2. 関数の作成
+
+* コマンドパレットで「」を実行して以下を入力
+
+5.2. コードデプロイ
+
+* ソースコード
+
+```python
+import azure.functions as func
+import logging
+import requests
+import os
+import json
+
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+@app.route(route="httptrigger")
+def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
+    logging.info('Python HTTP trigger function processed a request.')
+
+    # URL取得
+    logging.info("URL取得")
+    url = os.environ.get("MOCK_API_URL")
+    if not url:
+        logging.error("MOCK_API_URL is not set in environment variables.")
+        return func.HttpResponse("Server configuration error.", status_code=500)
+    logging.info("URL取得に成功")
+    try:
+        # リクエストボディを取得
+        logging.info("リクエストボディを取得")
+        payload = req.get_json()
+        logging.info("ペイロード取得に成功")
+        # getbyID用にデータ加工
+        pet_id = payload["petId"] 
+        url =f"{url}/{pet_id}" 
+    except ValueError:
+        logging.error("Invalid JSON in request body.")
+        return func.HttpResponse("Invalid JSON payload.", status_code=400)
+
+    # ヘッダー設定
+    logging.info("ヘッダーを取得")
+    header_value = os.environ.get("HEADER_VALUE")
+    if not header_value:
+        logging.error("HEADER_VALUE is not set in environment variables.")
+        return func.HttpResponse("Server configuration error.", status_code=500)
+    else:
+        logging.info("ヘッダー取得に成功")
+        headers = {
+        "Content-Type": header_value
+    }
+
+    try:
+        # 外部APIにGETリクエスト送信
+        response = requests.get(url)
+        response.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Request failed: {e}")
+        return func.HttpResponse("Failed to send data to external API.", status_code=502)
+
+    # 成功レスポンスを返す
+    logging.info("データ取得に成功 ")
+    return func.HttpResponse(
+        json.dumps({
+            "status_code": response.status_code,
+            "response": response.json()
+        }),
+        mimetype=header_value,
+        status_code=200
+    )
+
+```
+
+### 6. Que作成
+キューにぶっこむときはどうする？
+		レスポンスボディ全体？
+		インターフェイスリクエストの番号で突っ込む？
+
+### 7. Fetcher実行
+
+#### [multiAPI構成案](https://zenn.dev/yamatonokuni/articles/f7801d8dcbebad)
+
+＜ローカルPoC時のメモ＞  
+【Maven環境】
+### 1. openapi-generator-cliインストール ( 7.14.0 )
+* 参考サイト  
+[公式ガイド](https://github.com/OpenAPITools/openapi-generator)
+
+#### 事前準備
+* Maven  
+Apache Maven 3.9.11 
+※MavenはPOMファイルを使ってJavaプロジェクトを管理するツール [インストール手順](https://zenn.dev/caunus/books/apache-maven-introduction/viewer/what-is-maven)
+
+* Node.js(npm)  v22.18.0 (10.9.3)
+[インストール手順](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)
+
+#### 1.1.  openapi-generator-cliをインストールする
+* インストールコマンド
+```bash
+npm install @openapitools/openapi-generator-cli -g #npmを使ってOpenAPIインストール
+openapi-generator-cli version #バージョン確認 (初回ダウンロード時は7.14.0)
+```
+
+* バージョンの切り替えもできる (先頭にnpxをつけないと動かない時もある)
+```bash
+openapi-generator-cli version-manager list
+```
+* バージョン切り替え出力結果 (出力結果の中からバージョンを選択してnext actionを指定)
+```bash
+> ☒  2025-06-25  7.14.0       yes        7.14.0 stable latest
+  ☐  2025-04-27  7.13.0       no         7.13.0 stable
+  ☐  2025-02-28  7.12.0       no         7.12.0 stable
+  ☐  2025-01-20  7.11.0       no         7.11.0 stable
+  ☐  2024-11-18  7.10.0       no         7.10.0 stable
+  ☐  2024-10-08  7.9.0        no         7.9.0 stable
+　…
+```
+```bash
+　? The following releases are available: 7.15.0
+　? Whats next?　(use, download, exitから選択)
+```
+  useを選択すると、指定したバージョンをダウンロードしてアクティブにできる
+
+#### 1.2. 初期設定
+```bash
+git clone https://github.com/openapitools/openapi-generator
+cd openapi-generator
+./mvnw clean package
+```
+
+#### 1.3. 動作検証
+* Javaクライアントコードの生成
+```bash
+java -jar modules/openapi-generator-cli/target/openapi-generator-cli.jar generate \
+  -i https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml \
+  -g java \
+  -t modules/openapi-generator/src/main/resources/Java \
+  --additional-properties artifactId=petstore-okhttp-gson,hideGenerationTimestamp=true \
+  -o samples/client/petstore/java/okhttp-gson
+```
+* オプション一覧  
+
+| オプション                 | 説明                                                                                                                           |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `-i`                       | 入力ファイル（OpenAPI仕様書）を指定します。URL またはローカルファイルパスが使用できます。例：Petstore の YAML               |
+| `-g`                       | 生成するコードの言語を指定します。ここでは Java クライアントコードを生成します。                                               |
+| `-t`                       | 使用するテンプレートのパスを指定します。テンプレートをカスタマイズしたい場合に使用します。例：Java 用テンプレート。           |
+| `--additional-properties` | 生成時の追加設定を指定します。複数のプロパティをカンマ区切りで指定できます。例：`artifactId=petstore-okhttp-gson,hideGenerationTimestamp=true` |
+| `-o`                       | 出力先ディレクトリを指定します。生成されたコードがこのフォルダに保存されます。                                                 |
+
+* 動作検証用のコードを作成 (samples/client/petstore/java/okhttp-gson/src/main/java/org/openapitools/client/Example.java)
+```java
+package org.openapitools.client;
+
+import org.openapitools.client.api.PetApi;
+import org.openapitools.client.model.Pet;
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.Configuration;
+
+public class Example {
+    public static void main(String[] args) {
+        // APIクライアントの初期化
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://petstore3.swagger.io/api/v3");
+
+        PetApi apiInstance = new PetApi(defaultClient);
+
+        try {
+            Pet pet = apiInstance.getPetById(1L);
+            System.out.println("Pet name: " + pet.getName());
+        } catch (Exception e) {
+            System.err.println("API call failed:");
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+* ビルド
+```bash
+ mvn compile # コンパイル
+ mvn package "-Dmaven.test.skip=true" #パッケージング(テストなし)
+```  
+"-Dmaven.test.skip=true"を指定するとテストとをスキップしてビルドできる。指定しないと失敗する。  
+失敗原因としては、非推奨APIの使用やpluginの設定でエラーが出る(クライアント側への影響はないらしい←本当？)
+失敗したときは、"mvn clean"を実施するとクリーニングできる
+
+* 実行
+```bash
+java -cp "target/petstore-okhttp-gson-1.0.0.jar;target/lib/*" org.openapitools.client.Example
+```  
+powershellではtarget/petstore-okhttp-gson-1.0.0.jar:target/lib/* ではなく、"target/petstore-okhttp-gson-1.0.0.jar;target/lib/*"で動作する
+
+* 結果
+```text
+Pet name: Pet1
+```
+  
+【Gradle環境】
+#### 事前準備
+* gradle 9.0.0  
+[Windows 11でのインストール](https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa)  
+
+### 2. openapi-generator-cli によるAPIクライアントの作成
+* 参考サイト  
+[Gradleを使ってAPIクライアントを生成](https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator-gradle-plugin)
+
+
+#### 2.1.  openapi-generator-cliをインストールする
+*【Maven編】1.1.を実施
+
+#### 2.2. APIクラス作成の準備
+* プロジェクト作成
+```shell
+mkdir openapi-java-sample
+cd openapi-java-sample
+gradle init
+```  
+* gradle init オプション
+
+| 項目名                         | 選択した値                     |
+|------------------------------|------------------------------|
+| ビルドタイプ                  | Application                 |
+| 実装言語                      | Java                        |
+| ターゲットJavaバージョン      | 24                          |
+| プロジェクト名                | openapi-java-sample（デフォルト） |
+| アプリケーション構成          | Single application project  |
+| ビルドスクリプトDSL           | Kotlin                      |
+| テストフレームワーク          | JUnit Jupiter（デフォルト） |
+* [参考サイト](https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45)
+
+* API定義ファイルの作成
+　ルート/specs/petstore-v0.0.yamlを作成する 
 
 ```yaml
 openapi: 3.0.0
@@ -519,231 +821,9 @@ components:
           format: date-time
 }
 ```
-
-
-* "app/build.gradle.ktl"を修正 ( ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
-
-<!---
-* "src/main/java/org/openapi/example/App.java"を修正  ([<ローカル検証時の> 3.2.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#32-api%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90) を参照)
- -->
-
-#### 4.2. APIクライアントの作成
-* [<ローカル検証時の> 3.3.](https://github.com/tmbrms/Malabar/wiki/openapi%E2%80%90generator%E5%B0%8E%E5%85%A5-@Reactivo#33-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)記載のコマンド(ビルドまで)を順に実施
-
-* 8080ポートは予約済みなので、以下のようにポートを指定するとうまく起動する
-```bash
-./gradlew bootRun --args='--server.port=8081' # 8081を指定した
-```
-
-```bash
-> Task :app:bootRun
-  .   ____          _            __ _ _
- /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
-( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
- \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
-  '  |____| .__|_| |_|_| |_\__, | / / / /
- =========|_|==============|___/=/_/_/_/
-
- :: Spring Boot ::                (v3.5.5)
-```
-* swagger uiで[POST]`/v1/pet`を実行 (Request bodyは以下の通り)
-```json
-{
-  "id": 1,
-  "category": {
-    "id": 0,
-    "name": "dog"
-  },
-  "name": "dogtest",
-  "photoUrls": [
-    "string"
-  ],
-  "tags": [
-    {
-      "id": 0,
-      "name": "string"
-    }
-  ],
-  "status": "available"
-}
-```
-
-#### 4.3. 
-https://portal.azure.com
-
-
-
-
-
-
-### 5. Fetcher作成
-
-Flex関数で作る
-	言語はpython
-　　　　JDK-21で作る
-
-### 6. Que作成
-キューにぶっこむときはどうする？
-		レスポンスボディ全体？
-		インターフェイスリクエストの番号で突っ込む？
-
-#### [multiAPI構成案](https://zenn.dev/yamatonokuni/articles/f7801d8dcbebad)
-
-＜ローカルPoC時のメモ＞  
-【Maven環境】
-### 1. openapi-generator-cliインストール ( 7.14.0 )
-* 参考サイト  
-[公式ガイド](https://github.com/OpenAPITools/openapi-generator)
-
-#### 事前準備
-* Maven  
-Apache Maven 3.9.11 
-※MavenはPOMファイルを使ってJavaプロジェクトを管理するツール [インストール手順](https://zenn.dev/caunus/books/apache-maven-introduction/viewer/what-is-maven)
-
-* Node.js(npm)  v22.18.0 (10.9.3)
-[インストール手順](https://qiita.com/daichi_pd/items/2c83423cb387dc87df36)
-
-#### 1.1.  openapi-generator-cliをインストールする
-* インストールコマンド
-```bash
-npm install @openapitools/openapi-generator-cli -g #npmを使ってOpenAPIインストール
-openapi-generator-cli version #バージョン確認 (初回ダウンロード時は7.14.0)
-```
-
-* バージョンの切り替えもできる (先頭にnpxをつけないと動かない時もある)
-```bash
-openapi-generator-cli version-manager list
-```
-* バージョン切り替え出力結果 (出力結果の中からバージョンを選択してnext actionを指定)
-```bash
-> ☒  2025-06-25  7.14.0       yes        7.14.0 stable latest
-  ☐  2025-04-27  7.13.0       no         7.13.0 stable
-  ☐  2025-02-28  7.12.0       no         7.12.0 stable
-  ☐  2025-01-20  7.11.0       no         7.11.0 stable
-  ☐  2024-11-18  7.10.0       no         7.10.0 stable
-  ☐  2024-10-08  7.9.0        no         7.9.0 stable
-　…
-```
-```bash
-　? The following releases are available: 7.15.0
-　? Whats next?　(use, download, exitから選択)
-```
-  useを選択すると、指定したバージョンをダウンロードしてアクティブにできる
-
-#### 1.2. 初期設定
-```bash
-git clone https://github.com/openapitools/openapi-generator
-cd openapi-generator
-./mvnw clean package
-```
-
-#### 1.3. 動作検証
-* Javaクライアントコードの生成
-```bash
-java -jar modules/openapi-generator-cli/target/openapi-generator-cli.jar generate \
-  -i https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml \
-  -g java \
-  -t modules/openapi-generator/src/main/resources/Java \
-  --additional-properties artifactId=petstore-okhttp-gson,hideGenerationTimestamp=true \
-  -o samples/client/petstore/java/okhttp-gson
-```
-* オプション一覧  
-
-| オプション                 | 説明                                                                                                                           |
-|----------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| `-i`                       | 入力ファイル（OpenAPI仕様書）を指定します。URL またはローカルファイルパスが使用できます。例：Petstore の YAML               |
-| `-g`                       | 生成するコードの言語を指定します。ここでは Java クライアントコードを生成します。                                               |
-| `-t`                       | 使用するテンプレートのパスを指定します。テンプレートをカスタマイズしたい場合に使用します。例：Java 用テンプレート。           |
-| `--additional-properties` | 生成時の追加設定を指定します。複数のプロパティをカンマ区切りで指定できます。例：`artifactId=petstore-okhttp-gson,hideGenerationTimestamp=true` |
-| `-o`                       | 出力先ディレクトリを指定します。生成されたコードがこのフォルダに保存されます。                                                 |
-
-* 動作検証用のコードを作成 (samples/client/petstore/java/okhttp-gson/src/main/java/org/openapitools/client/Example.java)
-```java
-package org.openapitools.client;
-
-import org.openapitools.client.api.PetApi;
-import org.openapitools.client.model.Pet;
-import org.openapitools.client.ApiClient;
-import org.openapitools.client.Configuration;
-
-public class Example {
-    public static void main(String[] args) {
-        // APIクライアントの初期化
-        ApiClient defaultClient = Configuration.getDefaultApiClient();
-        defaultClient.setBasePath("https://petstore3.swagger.io/api/v3");
-
-        PetApi apiInstance = new PetApi(defaultClient);
-
-        try {
-            Pet pet = apiInstance.getPetById(1L);
-            System.out.println("Pet name: " + pet.getName());
-        } catch (Exception e) {
-            System.err.println("API call failed:");
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-* ビルド
-```bash
- mvn compile # コンパイル
- mvn package "-Dmaven.test.skip=true" #パッケージング(テストなし)
-```  
-"-Dmaven.test.skip=true"を指定するとテストとをスキップしてビルドできる。指定しないと失敗する。  
-失敗原因としては、非推奨APIの使用やpluginの設定でエラーが出る(クライアント側への影響はないらしい←本当？)
-失敗したときは、"mvn clean"を実施するとクリーニングできる
-
-* 実行
-```bash
-java -cp "target/petstore-okhttp-gson-1.0.0.jar;target/lib/*" org.openapitools.client.Example
-```  
-powershellではtarget/petstore-okhttp-gson-1.0.0.jar:target/lib/* ではなく、"target/petstore-okhttp-gson-1.0.0.jar;target/lib/*"で動作する
-
-* 結果
-```text
-Pet name: Pet1
-```
-  
-【Gradle環境】
-#### 事前準備
-* gradle 9.0.0  
-[Windows 11でのインストール](https://qiita.com/kaminanoaniki/items/8d3ea86c3e7bc8d5ecaa)  
-
-### 2. openapi-generator-cli によるAPIクライアントの作成
-* 参考サイト  
-[Gradleを使ってAPIクライアントを生成](https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator-gradle-plugin)
-
-
-#### 2.1.  openapi-generator-cliをインストールする
-*【Maven編】1.1.を実施
-
-#### 2.2. APIクラス作成の準備
-* プロジェクト作成
-```shell
-mkdir openapi-java-sample
-cd openapi-java-sample
-gradle init
-```  
-* gradle init オプション
-
-| 項目名                         | 選択した値                     |
-|------------------------------|------------------------------|
-| ビルドタイプ                  | Application                 |
-| 実装言語                      | Java                        |
-| ターゲットJavaバージョン      | 24                          |
-| プロジェクト名                | openapi-java-sample（デフォルト） |
-| アプリケーション構成          | Single application project  |
-| ビルドスクリプトDSL           | Kotlin                      |
-| テストフレームワーク          | JUnit Jupiter（デフォルト） |
-* [参考サイト](https://qiita.com/ykdevs/items/5bcd5140e863c8fefb45)
-
-* API定義ファイルの作成
-　ルート/specs/petstore-v0.0.yamlを作成する (ファイルの中身は、[データ](https://raw.githubusercontent.com/openapitools/openapi-generator/master/modules/openapi-generator/src/test/resources/3_0/petstore.yaml))
-
 * ビルドファイルを編集
 　ルート/app/build.gradle.ktsを以下のように編集
-```yaml
+```kts
 /*
  * This file was generated by the Gradle 'init' task.
  *
@@ -1051,6 +1131,43 @@ public class PetApiController implements PetApi {
                 .body(pet);
         }
     }
+
+    
+    @Override
+    public ResponseEntity<Pet> getPetById(@PathVariable("petId") Long petId) {
+        // テスト用のPedID定義
+        final int testPedId = 1;
+
+        try{
+            // テスト用のペットIDと一致しない場合は、400を返却する
+            if (petId != testPedId) {
+                logger.error("入力されたPetIDと一致していません。");
+                
+                // return ResponseEntity                
+                //     .status(HttpStatus.BAD_REQUEST)
+                //     .contentType(MediaType.APPLICATION_JSON)
+                //     .body("Pet ID Not Found ");
+            }
+
+            // 正常系
+            Pet pet = new Pet();
+            pet.setId(petId);
+            pet.setName("MockPet");
+            return ResponseEntity
+                    .ok()
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(pet); 
+        }catch(Exception e){
+            logger.error("例外発生");
+            Pet pet = new Pet();
+            return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(pet);
+                
+        }
+    }
+}
 ```
 
 #### 3.3. 動作確認
