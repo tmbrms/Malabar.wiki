@@ -220,12 +220,18 @@ gradle init # プロジェクト作成
 | フォルダパス                | func_fetcher_pet_test                 |
 | 実装言語                      | Python                        |
 | テンプレート                      | HTTP trigger                   |
-| ハンドラーメソッド名                      | http_trigger                   |
+| ハンドラーメソッド名                      | httptrigger                   |
 | 認証レベル                      | FUNCTION                   |
 
-* 依存関係の設定 (設定しないと関数の実行に失敗する)
+* 依存関係の設定 (requirements.txt)
+外部からインポートするモジュールを記載しない場合、Azure関数が関数アプリと認識されない
 ```txt
+# Azure関係
 azure-functions==1.16.0
+azure.identity==1.25.0
+azure.storage.queue==12.13.0
+
+# その他
 requests
 ```
 * 「function_app.py」に以下のソースコードを作成する
@@ -234,8 +240,9 @@ requests
 import azure.functions as func
 import logging
 import requests
-import os
-import json
+import os,json
+from azure.identity import DefaultAzureCredential
+from azure.storage.queue import QueueClient
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 
@@ -248,7 +255,7 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
     url = os.environ.get("MOCK_API_URL")
     if not url:
         logging.error("MOCK_API_URL is not set in environment variables.")
-        return func.HttpResponse("Server configuration error.", status_code=500)
+        return func.HttpResponse("Server configuration error.", status_code=400)
     logging.info("URL取得に成功")
     try:
         # リクエストボディを取得
@@ -267,12 +274,12 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
     header_value = os.environ.get("HEADER_VALUE")
     if not header_value:
         logging.error("HEADER_VALUE is not set in environment variables.")
-        return func.HttpResponse("Server configuration error.", status_code=500)
+        return func.HttpResponse("Server configuration error.", status_code=400)
     else:
         logging.info("ヘッダー取得に成功")
         headers = {
         "Content-Type": header_value
-    }
+        }
 
     try:
         # 外部APIにGETリクエスト送信
@@ -282,17 +289,54 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
         logging.error(f"Request failed: {e}")
         return func.HttpResponse("Failed to send data to external API.", status_code=502)
 
-    # 成功レスポンスを返す
-    logging.info("データ取得に成功 ")
+    # キュー
+    try:
+        # キュー名・キューURLの取得
+        queue_name = os.environ.get("QUEUE_NAME")
+        queue_url =  os.environ.get("QUEUE_URL")
+
+        # 認証情報を取得
+        default_credential = DefaultAzureCredential()
+
+        # キュークライアントの作成
+        queue_client = QueueClient(queue_url, queue_name=queue_name ,credential=default_credential)
+
+        # キュー挿入
+        queue_client.send_message("First message")
+        queue_client.send_message(response.json())
+        queue_client.send_message("Message ended")
+        logging.info("キューに格納成功")
+
+    except Exception as e:
+        logging.error(f"Creating Que failed{e}")
+        return func.HttpResponse("Failed to insert data to Queue.", status_code=400)
+
+    # キューを閲覧
+    try:
+        # 取得数
+        max_messages = int(os.environ.get("MAX_MESSAGES"))
+
+        # 指定したメッセージを元にキューを取得
+        peeked_messages = queue_client.peek_messages(max_messages=max_messages)
+
+        # キューを出力
+        logging.info("キュー出力開始(指定した数のみ)")
+        for peeked_message in peeked_messages:
+            logging.info(peeked_message.content)
+
+
+    except Exception as e:
+        logging.info("キューメッセージに取得失敗")
+        return func.HttpResponse("Failed to extract data from queue", status_code=400)
+    
+    # 関数実行終了
+    logging("Fetch関数の実行終了")
     return func.HttpResponse(
         json.dumps({
-            "status_code": response.status_code,
-            "response": response.json()
-        }),
-        mimetype=header_value,
-        status_code=200
-    )
-
+        "status_code": 200,
+    }),
+    mimetype=header_value,
+    status_code=200)
 ```
 
 5.2. 関数の作成
@@ -315,6 +359,9 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
 |------------------------------|------------------------------|
 | サブスクリプション               | 従量課金                 |
 | 関数名                      | func-fetcher-test-001                     |
+
+5.4. 環境変数の設定
+
 
 ### 6. Que作成
 キューにぶっこむときはどうする？
