@@ -358,10 +358,17 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
 | 項目名                         | 選択した値                     |
 |------------------------------|------------------------------|
 | サブスクリプション               | 従量課金                 |
-| 関数名                      | func-fetcher-test-001                     |
+| 関数名                      | func-fetcher-test-001                     
 
 5.4. 環境変数の設定
 
+| 項目名                         | 値                     |
+|------------------------------|------------------------------|
+| HEADER_VALUE                 | application/json               |
+| MAX_MESSAGES                      | 3                   |
+| MOCK_API_URL     | http://<Reactivo VMパブリックIP>/v1/pet  |
+| QUEUE_NAME              | sbq-pet-test |
+| QUEUE_URL         | https://malabarsa.queue.core.windows.net |
 
 ### 6. Que作成
 キューにぶっこむときはどうする？
