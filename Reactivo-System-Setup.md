@@ -90,6 +90,9 @@ ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘�
 * GoよりもAnsibleを使った方が簡素かも?  
 [vuls インストール by Ansible](https://qiita.com/mamono210/items/c2cbf56c9cccdbcff1dc)  
 
+*これが一番よさそう？(下の手順はGoが必要でめんどくさい)
+[vulsインストール ](https://milestone-of-se.nesuke.com/sv-advanced/sv-security/vuls-install-scan/)
+
 * 事前準備
 ```
 sudo dnf install -y epel-release  # EPELリポジトリの追加
