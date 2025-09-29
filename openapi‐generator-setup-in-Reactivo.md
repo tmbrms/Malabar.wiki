@@ -208,7 +208,7 @@ gradle init # プロジェクト作成
 ### 5. Fetcher作成
 * 前提  
  * vscodeを使用する (Azure Portalからコードデプロイができなかったため)
- * vscodeの拡張機能「[Azure　Functions](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurefunctions)」をインストールしておくこと 
+ * vscodeの拡張機能「[Azure Functions](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurefunctions)」をインストールしておくこと 
  * python 3.11で作成
  * [参考サイト](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-develop-vs-code?tabs=node-v4%2Cpython-v2%2Cisolated-process%2Cquick-create&pivots=programming-language-python)
 
@@ -228,14 +228,7 @@ gradle init # プロジェクト作成
 azure-functions==1.16.0
 requests
 ```
-
-5.2. 関数の作成
-
-* コマンドパレットで「」を実行して以下を入力
-
-5.2. コードデプロイ
-
-* ソースコード
+* 「function_app.py」に以下のソースコードを作成する
 
 ```python
 import azure.functions as func
@@ -301,6 +294,27 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
     )
 
 ```
+
+5.2. 関数の作成
+
+* コマンドパレットで「Azure Functions: Create Function App in Azure...」を実行して以下を入力
+
+| 項目名                         | 選択した値                     |
+|------------------------------|------------------------------|
+| サブスクリプション               | 従量課金                 |
+| 関数名                      | func-fetcher-test-001                     |
+| 地域                     | Japan East                     |
+| ランタイム                      | python 3.11                   |
+| リソース認証                     | Secrets                    |
+
+5.3. コードデプロイ
+* コマンドパレットで「Deploy to Azure ...」を実行して以下を入力
+* 実行前にコードデプロイ先のAzure関数の状態を「実行」にしないとデプロイに失敗する
+
+| 項目名                         | 選択した値                     |
+|------------------------------|------------------------------|
+| サブスクリプション               | 従量課金                 |
+| 関数名                      | func-fetcher-test-001                     |
 
 ### 6. Que作成
 キューにぶっこむときはどうする？
