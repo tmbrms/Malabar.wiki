@@ -90,7 +90,7 @@ ssh -i ~/.ssh/id_rsa <username>@<vm-public-ip>  # GitHub に登録済みの秘�
 ~~* GoよりもAnsibleを使った方が簡素かも?~~  
 ~~[vuls インストール by Ansible](https://qiita.com/mamono210/items/c2cbf56c9cccdbcff1dc)~~
 
-*これが一番よさそう？(下の手順はGoが必要でめんどくさい)
+* これが一番よさそう？(下の手順はGoが必要でめんどくさい)
 [vulsインストール ](https://milestone-of-se.nesuke.com/sv-advanced/sv-security/vuls-install-scan/)
 
 * 事前準備
@@ -99,7 +99,7 @@ sudo dnf install -y epel-release  # EPELリポジトリの追加
 sudo dnf install -y sqlite git gcc make wget  # 必要な開発ツールとユーティリティのインストール
 ```
 
-### パッケージ経由ではなく、dnfを使いましょう[参考](https://reintech.io/blog/installing-configuring-go-environment-fedora-38)
+### 以下パッケージ経由は非推奨、dnfを使いましょう[手順](https://reintech.io/blog/installing-configuring-go-environment-fedora-38)
 #### 4.1. GO インストール
 * Goのパッケージ入手 
 
@@ -186,7 +186,7 @@ vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン前の準備
 vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行
 
 ```
-
+ 
 ### 5. Java インストール（Microsoft Build of OpenJDK 21）
 * 参考サイト  
   [Open JDKインストール](https://learn.microsoft.com/ja-jp/java/openjdk/install)  
@@ -196,6 +196,7 @@ vuls configtest -config=/home/yusuke/vuls/config.toml # スキャン実行
 sudo dnf install -y wget tar
 ```
 
+### 以下のJDKダウンロードは非推奨[オススメ](https://dexall.co.jp/articles/?p=1061#i-8)
 #### 5.1. JDKのダウンロード  
 ```bash
 wget https://aka.ms/download-jdk/microsoft-jdk-21-linux-x64.tar.gz -O microsoft-jdk-21.tar.gz  # Microsoft JDK 21 をダウンロード
