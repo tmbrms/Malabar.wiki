@@ -386,9 +386,9 @@ Azure Portalで関数「 func-fetcher-test-001」へ移動
 
 | 項目名                         | 値                     |
 |------------------------------|------------------------------|
-|              | POST            |
-|                    |                    |
-|   | {"PetId":1}  |
+| HTTP メソッド             | POST            |
+|             キー       |    _master(ホストキー)                |
+|  本文 | {"PetId":1}  |
 
 
 #### [multiAPI構成案](https://zenn.dev/yamatonokuni/articles/f7801d8dcbebad)
