@@ -441,6 +441,7 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
 * 「sbq-pet-test」を作成する
 
 6.3. IAMロールの付与
+* ロールを割り当てないと、キューのクライアントを作れない。[参考サイト](https://learn.microsoft.com/en-us/azure/storage/queues/assign-azure-role-data-access?tabs=portal)
 * IAM制御で以下のリソースにロールを付与 (リソースにはマネージドIDを使う)
 
 | リソース名 | ロール |
@@ -465,6 +466,12 @@ Azure Portalで関数「 func-fetcher-test-001」へ移動
 |             キー       |    _master(ホストキー)                |
 |  本文 | {"PetId":1}  |
 
+* トラブルシューティング
+
+| エラーコード | 内容 | 対応方法 |
+|----------------|------|------|
+| 500 | 内部サーバーエラー | コードの文法がおかしい |
+| 502 | ゲートアクセスエラー | APIコールするIPアドレス |
 
 ＜ローカルPoC時のメモ＞  
 【Maven環境】
