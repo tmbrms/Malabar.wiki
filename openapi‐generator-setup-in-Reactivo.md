@@ -1,5 +1,5 @@
 ### 前提. Reactivo仮想マシンにSSH接続でログインできていること
-## Gradleでプラグインを使用する場合、1. Node.jsと2. Openapi Generator CLI の個別インストールは不要なのでは？
+## Gradleでプラグインを使用する場合、1. Node.jsと2. Openapi Generator CLI の個別インストールは不要では？
 ### 1. Node.js 
 #### 1.1. インストール（AlmaLinux 9）
 * 参考サイト (ここでは手順①で実施)  
@@ -358,7 +358,7 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
 | 項目名                         | 選択した値                     |
 |------------------------------|------------------------------|
 | サブスクリプション               | 従量課金                 |
-| 関数名                      | func-fetcher-test-001                     
+| 関数名                      | func-fetcher-test-001     |                
 
 5.4. 環境変数の設定
 
@@ -371,11 +371,25 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
 | QUEUE_URL         | https://malabarsa.queue.core.windows.net |
 
 ### 6. Que作成
-キューにぶっこむときはどうする？
-		レスポンスボディ全体？
-		インターフェイスリクエストの番号で突っ込む？
+
 
 ### 7. Fetcher実行
+7.1. 実行準備
+* クロスオリジン リソース共有 (CORS)  
+Azure Portalで関数「 func-fetcher-test-001」へ移動  
+許可される元のドメインに、「https://portal.azure.com」を追加
+
+7.2. 実行
+* Azure Portalで関数「func-fetcher-test-001」へ移動  
+* 「httptrigger」を押下して「テスト/実行」をクリック
+* 以下のリクエストを入力して、「実行」をクリック  
+
+| 項目名                         | 値                     |
+|------------------------------|------------------------------|
+|              | POST            |
+|                    |                    |
+|   | {"PetId":1}  |
+
 
 #### [multiAPI構成案](https://zenn.dev/yamatonokuni/articles/f7801d8dcbebad)
 
