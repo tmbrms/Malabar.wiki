@@ -264,7 +264,7 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
         logging.info("ペイロード取得に成功")
         # getbyID用にデータ加工
         pet_id = payload["petId"] 
-        url =f"{url}/{pet_id}" 
+        url =f"{url}/{pet_id}"
     except ValueError:
         logging.error("Invalid JSON in request body.")
         return func.HttpResponse("Invalid JSON payload.", status_code=400)
@@ -330,7 +330,7 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
         return func.HttpResponse("Failed to extract data from queue", status_code=400)
     
     # 関数実行終了
-    logging("Fetch関数の実行終了")
+    logging.info("Fetch関数の実行終了")
     return func.HttpResponse(
         json.dumps({
         "status_code": 200,
@@ -370,8 +370,15 @@ def httptrigger(req: func.HttpRequest) -> func.HttpResponse:
 | QUEUE_NAME              | sbq-pet-test |
 | QUEUE_URL         | https://malabarsa.queue.core.windows.net |
 
-### 6. Que作成
+5.5. Managed IDの作成
+* 「設定」メニューの「ID」にて、「オフ」→「オン」に切り替える
 
+### 6. Que作成
+6.1. ストレージアカウントの作成
+
+6.2. キューの作成
+
+6.3. IAMロールの付与
 
 ### 7. Fetcher実行
 7.1. 実行準備
@@ -390,8 +397,6 @@ Azure Portalで関数「 func-fetcher-test-001」へ移動
 |             キー       |    _master(ホストキー)                |
 |  本文 | {"PetId":1}  |
 
-
-#### [multiAPI構成案](https://zenn.dev/yamatonokuni/articles/f7801d8dcbebad)
 
 ＜ローカルPoC時のメモ＞  
 【Maven環境】
