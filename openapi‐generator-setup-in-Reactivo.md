@@ -1,5 +1,7 @@
 ### 前提. Reactivo仮想マシンにSSH接続でログインできていること
-## Gradleでプラグインを使用する場合、1. Node.jsと2. Openapi Generator CLI の個別インストールは不要では？
+
+Gradleでプラグインを使用する場合、1. Node.jsと2. Openapi Generator CLI の個別インストールは不要では？
+
 ### 1. Node.js 
 #### 1.1. インストール（AlmaLinux 9）
 * 参考サイト (ここでは手順①で実施)  
