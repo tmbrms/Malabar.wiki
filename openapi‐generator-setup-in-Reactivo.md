@@ -477,7 +477,7 @@ Azure Portalで関数「 func-fetcher-test-001」へ移動
 #### 8.1. マルチAPIの運用  
 [運用案](https://github.com/tmbrms/Malabar/issues/1?issue=tmbrms%7CMalabar%7C13)
 
-#### 8.2. SF APIロジックの作成
+#### 8.2. SF API 処理ロジックの実現
 * ロジックの記載方法
 * 異常系の検討
 
