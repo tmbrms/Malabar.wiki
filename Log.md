@@ -1,4 +1,9 @@
-## 2025/09/40
+## 2025/10/01
+### openapi-generator導入 (その7)
+* マルチAPI仕様のMockサーバーの運用検討をした。
+* 明日は、APIの内部ロジックと例外処理の検討が必要
+
+## 2025/09/30
 ### openapi-generator導入 (その6)
 * モックAPIサーバー →  Azure関数 → Azure Queストレージ
 * SFのAPIを入れて、マルチAPIを作る　  
