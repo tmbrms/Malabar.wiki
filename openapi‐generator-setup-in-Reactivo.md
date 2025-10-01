@@ -478,7 +478,7 @@ Azure Portalで関数「 func-fetcher-test-001」へ移動
 [運用案](https://github.com/tmbrms/Malabar/issues/1?issue=tmbrms%7CMalabar%7C13)
 
 #### 8.2. SF API 処理ロジックの実現
-* ロジックの記載方法
+* 処理ロジックの実装方針
 * 異常系の検討
 
 ＜ローカルPoC時のメモ＞  
