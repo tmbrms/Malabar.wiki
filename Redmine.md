@@ -37,6 +37,8 @@
 * bundle install --without development test
 * db:migrate
 * デフォルトデータロード
+* 起動テスト
+* systemdに登録
 
 ## 初期設定
 
