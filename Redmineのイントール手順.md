@@ -63,40 +63,40 @@ $ sudo dnf module -y install ruby:3.3/common
 ### EPEL リポジトリ
 
 ```bash
-sudo dnf install epel-release
+$ sudo dnf install epel-release
 ```
 
 ### 開発ツールとライブラリ
 ```bash
-sudo dnf install ruby-devel nodejs nodejs-libs gcc git subversion
+$ sudo dnf install ruby-devel nodejs nodejs-libs gcc git subversion
 ```
 
 ### CRBリポジトリの有効化
 
 ```bash
-sudo dnf config-manager --set-enabled crb
+$ sudo dnf config-manager --set-enabled crb
 ```
 
 ### libyaml-develのインストール
 ```bash
-sudo dnf install libyaml-devel
+$ sudo dnf install libyaml-devel
 ```
 
 ## Redmine用ユーザーとグループの作成
 
 ### redmineグループの作成
 ```bash
-sudo groupadd redmine
+$ sudo groupadd redmine
 ```
 
 ### redmineユーザーの作成
 ```bash
-sudo useradd -g redmine redmine
+$ sudo useradd -g redmine redmine
 ```
 
 ### ユーザー作成の確認
 ```bash
-cat /etc/passwd | grep redmine
+$ cat /etc/passwd | grep redmine
 ```
 
 ## Redmineのダウンロード
@@ -104,51 +104,51 @@ cat /etc/passwd | grep redmine
 ### /var/libディレクトリに移動
 
 ```bash
-cd /var/lib
+$ cd /var/lib
 ```
 
 ### SVNからRedmine 6.1のチェックアウト
 
 ```bash
-sudo svn co https://svn.redmine.org/redmine/branches/6.1-stable redmine-6.1
+$ sudo svn co https://svn.redmine.org/redmine/branches/6.1-stable redmine-6.1
 ```
 
 ### 所有者の変更
 ```bash
-sudo chown -R redmine:redmine redmine-6.1
+$ sudo chown -R redmine:redmine redmine-6.1
 ```
 
 ## 設定ファイルの準備
 
 ### redmineユーザーに切り替え
 ```bash
-sudo su - redmine
-cd /var/lib/redmine-6.1
+$ sudo su - redmine
+$ cd /var/lib/redmine-6.1
 ```
 
 ## Bundlerでの依存関係インストール
 
 ### 依存関係のインストール
 ```bash
-bundle config set --local without 'development test'
-bundle install
+$ bundle config set --local without 'development test'
+$ bundle install
 ```
 
 ## データベースの初期化
 
 ### シークレットトークンの生成
 ```bash
-bundle exec rake generate_secret_token
+$ bundle exec rake generate_secret_token
 ```
 
 ### DBへスキーマの構成
 ```bash
-RAILS_ENV=production bundle exec rake db:migrate
+$ RAILS_ENV=production bundle exec rake db:migrate
 ```
 
 ### デフォルトデータの読み込み
 ```bash
-RAILS_ENV=production bundle exec rake redmine:load_default_data
+$ RAILS_ENV=production bundle exec rake redmine:load_default_data
 ```
 
 言語選択では、enを選択
@@ -159,7 +159,7 @@ RAILS_ENV=production bundle exec rake redmine:load_default_data
 アプリケーションサーバとしてpumaをインストール
 
 ```bash
-vi Gemfile.local
+$ vi Gemfile.local
 ```
 
 #### Gemfile.localに以下を追加
@@ -169,12 +169,12 @@ gem "puma"
 
 ### gemの再インストール
 ```bash
-bundle install
+$ bundle install
 ```
 
 ### サーバーの起動テスト
 ```bash
-bundle exec rails server -e production
+$ bundle exec rails server -e production
 ```
 
 ## サービスの確認
