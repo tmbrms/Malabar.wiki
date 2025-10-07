@@ -1,3 +1,6 @@
+## 2025/10/07
+* reactivo3にRedmineをインストール
+
 ## 2025/10/03
 * 複数のAPI仕様(.json)を元にAPIサーバーを立てることに成功 [参照](https://github.com/tmbrms/Malabar/issues/13) 
 * あとはAPI内部の処理ロジックをどうするか
