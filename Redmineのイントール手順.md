@@ -227,10 +227,11 @@ sudo systemctl start redmine.service
 ```bash
 sudo systemctl status redmine.service
 ```
-## 残設定
+## 残設定・残課題
 
 * Application Gateway
 * インフラ構築プロジェクトの作成
 * Wikiのテスト
 * Code Reviewプラグインのテスト
 * Scrum用の設定・プラグインのテスト
+* リポジトリ連携
