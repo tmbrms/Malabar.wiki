@@ -206,7 +206,7 @@ After=network.target
 Type=simple
 User=redmine
 Group=redmine
-WorkingDirectory=/lib/redmine-6.1
+WorkingDirectory=/var/lib/redmine-6.1
 Environment=RAILS_ENV=production
 ExecStart=/home/redmine/.local/share/gem/ruby/bin/bundle exec rails server -e production -p 3000
 Restart=always
@@ -227,49 +227,10 @@ sudo systemctl start redmine.service
 ```bash
 sudo systemctl status redmine.service
 ```
+## 残設定
 
-## トラブルシューティング
-
-### よくある問題
-
-#### 1. gemのインストールエラー
-- 開発パッケージ（ruby-devel）がインストールされていることを確認
-- コンパイラ（gcc）がインストールされていることを確認
-
-#### 2. データベース接続エラー
-- SQLiteを使用する場合は追加設定不要
-- その他のデータベースを使用する場合は `config/database.yml` を設定
-
-#### 3. ポート接続エラー
-- ファイアウォール設定の確認
-- SELinuxの設定確認
-
-### ログの確認
-```bash
-# Redmineログの確認
-tail -f /lib/redmine-6.1/log/production.log
-
-# systemdサービスログの確認
-sudo journalctl -u redmine.service -f
-```
-
-## セキュリティ設定
-
-### ファイアウォール設定
-```bash
-sudo firewall-cmd --permanent --add-port=3000/tcp
-sudo firewall-cmd --reload
-```
-
-### SELinux設定（必要に応じて）
-```bash
-# SELinuxの状態確認
-getenforce
-
-# 必要に応じてコンテキストの設定
-sudo semanage fcontext -a -t httpd_exec_t "/lib/redmine-6.1/bin/rails"
-sudo restorecon -R /lib/redmine-6.1
-```
-
-## まとめ
-この手順書に従うことで、Alma Linux 9環境にRedmine 6.1を正常にインストールできます。本番環境で運用する際は、データベースの選択、Webサーバー（Apache/Nginx）の設定、SSL証明書の設定、バックアップ戦略なども検討してください。
+* Application Gateway
+* インフラ構築プロジェクトの作成
+* Wikiのテスト
+* Code Reviewプラグインのテスト
+* Scrum用の設定・プラグインのテスト
