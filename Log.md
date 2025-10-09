@@ -1,3 +1,6 @@
+## 2025/10/08
+* iFlex環境のreactivoにRedmineをインストール (Redmine wiki起動後にガイドを移行)
+
 ## 2025/10/07
 * reactivo3にRedmineをインストール
 
