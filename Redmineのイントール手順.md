@@ -196,7 +196,7 @@ http://[サーバーのIPアドレス]:3000
 sudo vi /etc/systemd/system/redmine.service
 ```
 
-#### サービスファイルの内容例
+#### サービスファイルの内容例 
 ```ini
 [Unit]
 Description=Redmine
@@ -209,6 +209,26 @@ Group=redmine
 WorkingDirectory=/var/lib/redmine-6.1
 Environment=RAILS_ENV=production
 ExecStart=/home/redmine/.local/share/gem/ruby/bin/bundle exec rails server -e production -p 3000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+#### 自動化設定
+
+```ini
+[Unit]
+Description=Redmine
+After=network.target
+
+[Service]
+Type=simple
+User=redmine
+Group=redmine
+WorkingDirectory=/var/lib/redmine-6.1
+Environment=RAILS_ENV=production
+ExecStart=/bin/bash -lc 'cd /var/lib/redmine-6.1 && /usr/bin/bundle exec puma -e production -p 3000'
 Restart=always
 RestartSec=10
 
