@@ -7,10 +7,13 @@
 $certname = "server_cert"  # 証明書名を定義するが、仮開発環境ではニセモノ感が出る名前にする。 例 Dev_Server_ToBeDeleted
 ```
 
-#### 1.2. 自己証明書の作成  
+#### 1.2. 自己署名証明書(サーバー証明書として働く)の作成  
+* 自分のサーバーで自分のサーバーが安全であることを証明するための、証明書
+* 本当は認証局(CA)が認証先のサーバーを承認することでサーバー証明書が発行される流れ
+
 ```powershell
 $cert = New-SelfSignedCertificate `
-    -Subject "CN=$certname" `                     # 証明書のサブジェクト名を指定 
+    -Subject "CN=$certname" `                     # 証明書のオブジェクト名を指定 
     -CertStoreLocation "Cert:\CurrentUser\My" `   # ユーザー証明書ストアに保存
     -KeyExportPolicy Exportable `                 # 秘密鍵をエクスポート可能に設定
     -KeySpec Signature `                          # 署名専用の鍵仕様
