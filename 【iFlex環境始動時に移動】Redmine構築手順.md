@@ -154,3 +154,74 @@ bundle exec rails server -e production
 => Run `bin/rails server --help` for more startup options
 Puma starting in single mode...
 ```
+
+
+### 6. Redmineのサービス化（systemd）
+
+#### 6.1. systemd ユニットファイルの作成
+
+* Redmineを systemd 管理下で起動・停止できるようにするため、サービス定義ファイルを作成  
+
+```bash
+sudo vi /etc/systemd/system/redmine.service
+```
+* ファイルの内容
+```text
+```
+
+#### 6.2. Redmineサービスの有効化と起動
+* 作成したサービス定義を systemd に認識させるため、daemon-reload を実行
+* Redmineサービスを有効化し、起動・状態確認を実施
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable redmine
+sudo systemctl restart redmine
+sudo systemctl status redmine
+```
+
+
+
+### 7. パスベースのルーティング設定
+
+#### 7.1. Environment.rbの設定
+
+* Redmineを `/redmine` パスで公開するため、`config/environment.rb` にベースパスを設定  
+* `Rails.application.config.relative_url_root` に `/redmine` を指定することで、URLルーティングが正しく機能するようになる
+
+```bash
+cd /var/lib/redmine-6.1/
+vi config/environment.rb
+```
+
+```
+# Set Redmine base path for Puma
+Rails.application.config.relative_url_root = "/redmine"
+
+# Make sure there's no plugin in vendor/plugin before starting
+vendor_plugins_dir = File.join(Rails.root, "vendor", "plugins")
+if Dir.glob(File.join(vendor_plugins_dir, "*")).any?
+  $stderr.puts "Plugins in vendor/plugins (#{vendor_plugins_dir}) are no longer allowed. " \
+    "Please, put your Redmine plugins in the `plugins` directory at the root of your " \
+    "Redmine directory (#{File.join(Rails.root, "plugins")})"
+  exit 1
+end
+
+# Initialize the Rails application
+Rails.application.initialize
+```
+
+#### 7.2. config.ruの設定
+
+```bash
+vi config/environment.rb
+```
+
+```text
+map "/redmine" do
+  run Rails.application
+end
+```
+
+* 上記設定後に、6.2.のsystemctlコマンドを実行する (enableは不要)
+
