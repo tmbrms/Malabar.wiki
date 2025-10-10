@@ -1,3 +1,30 @@
+## 起動停止方法
+
+Application Gatewayは1時間43円もかかる(1日1000円！)。テスト中以外は停止させたい。
+
+ただし、Azure Portalからは起動・停止できないので、Azure Shellから実施する。PortalのCopilotボタンの右にあるCloud Shellから実施するのがラクチン。
+
+状態の確認
+```
+PS /home/tmbrms> az network application-gateway show --name app-gw --resource-group ApplicationGateway | Select-String -Pattern "operationalState"                   
+                       
+  "operationalState": "Stopped",
+
+```
+
+起動
+
+```
+az network application-gateway start --name app-gw --resource-group ApplicationGateway
+```
+
+停止
+
+```
+az network application-gateway stop --name app-gw --resource-group ApplicationGateway
+```
+
+---
 ### 1. 自己証明書（秘密鍵付き）作成 ※ PowerShellを使用
 * 参考サイト  
 [自己署名公開証明書を作成してアプリケーションを認証する](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate#optional-export-your-public-certificate-with-its-private-key)
