@@ -24,7 +24,7 @@ az network application-gateway start --name app-gw --resource-group ApplicationG
 az network application-gateway stop --name app-gw --resource-group ApplicationGateway
 ```
 
----
+## 構築
 ### 1. 自己証明書（秘密鍵付き）作成 ※ PowerShellを使用
 * 参考サイト  
 [自己署名公開証明書を作成してアプリケーションを認証する](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate#optional-export-your-public-certificate-with-its-private-key)
