@@ -8,7 +8,7 @@
 * Jenkins導入
 * JUnit+Spockテストランナー導入
 
-### Malabar
+### Asturias
 
 #### ASTERIA
 
