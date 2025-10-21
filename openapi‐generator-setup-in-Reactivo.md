@@ -205,6 +205,17 @@ gradle init # プロジェクト作成
   "status": "available"
 }
 ```
+* 実行してうまくいかない時は、DelegateImpl.javaが未作成もしくは処理ロジック内でのエラー
+
+```
+Error: response status is 501Response headers connection: close  content-length: 0  date: Tue,21 Oct 2025 02:59:51 GMT
+```
+
+
+<!--EndFragment-->
+</body>
+</html>
+
 #### 4.3. マルチAPI作成
 * build.gradle.ktsに以下を追記
 
